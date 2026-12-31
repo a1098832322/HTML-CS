@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const GAME_HTML = path.join(__dirname, 'game.html');
 const VIVILAND_JS = path.join(__dirname, 'viviland_map.js');
+const JSNU_JS = path.join(__dirname, 'jsnu_map.js');
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
 
 // 解析端口参数
@@ -1007,6 +1008,18 @@ const server = http.createServer((req, res) => {
       }).end(js);
     } catch (err) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('viviland_map.js missing');
+    }
+    return;
+  }
+  if (url.pathname === '/jsnu_map.js') {
+    try {
+      const js = fs.readFileSync(JSNU_JS);
+      res.writeHead(200, {
+        'Content-Type': 'application/javascript; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+      }).end(js);
+    } catch (err) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('jsnu_map.js missing');
     }
     return;
   }

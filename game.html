@@ -975,9 +975,13 @@
             <div class="m-head"><span class="m-name">冰雪世界</span><span class="m-badge">田字血战</span></div>
             <div class="m-tag">对称四柱雪地 · 快节奏刚枪</div>
           </button>
-          <button class="map-card" id="map-erangel" data-map="erangel" data-testid="map-erangel" type="button" style="grid-column: 1 / -1; border-color: rgba(110, 224, 155, 0.36); background: linear-gradient(135deg, rgba(28, 72, 46, 0.42), rgba(14, 30, 44, 0.56));">
-            <div class="m-head"><span class="m-name">绝地海岛 (Erangel)</span><span class="m-badge" style="background:rgba(72,216,128,0.22);color:#9bf7c0">吃鸡专用大图 · 载具可开</span></div>
-            <div class="m-tag">520m×520m 经典海岛 · P城 / 学校 / G港集装箱 / Y城 / 跨海双桥 / 军事基地 · 全建筑可入</div>
+          <button class="map-card" id="map-erangel" data-map="erangel" data-testid="map-erangel" type="button" style="border-color: rgba(110, 224, 155, 0.36); background: linear-gradient(135deg, rgba(28, 72, 46, 0.42), rgba(14, 30, 44, 0.56));">
+            <div class="m-head"><span class="m-name">绝地海岛 (Erangel)</span><span class="m-badge" style="background:rgba(72,216,128,0.22);color:#9bf7c0">吃鸡大图1 · 载具</span></div>
+            <div class="m-tag">520m 经典海岛 · P城 / 学校 / G港 / 跨海双桥</div>
+          </button>
+          <button class="map-card" id="map-jsnu" data-map="jsnu" data-testid="map-jsnu" type="button" style="border-color: rgba(96, 198, 255, 0.42); background: linear-gradient(135deg, rgba(22, 64, 96, 0.46), rgba(16, 36, 48, 0.60));">
+            <div class="m-head"><span class="m-name">江苏师大·泉山校区</span><span class="m-badge" style="background:rgba(76,196,255,0.22);color:#9ee4ff">吃鸡大图2 · 载具</span></div>
+            <div class="m-tag">1750m 3D数字校园 · 敬文图书馆 / 体育馆 / 钟楼</div>
           </button>
         </div>
         <div id="map-load-tip" hidden></div>
@@ -7889,7 +7893,22 @@ const MAXL = 36;
 const FOG_LINEAR = C('#1b2a40', 0.5);
 
 // Scene GPU objects (populated during async staged init)
-let mainGPU = null, glassGPU = null, groundGPU = null, waterGPU = null, fxGPU = null, viviGPU = null, dust2GPU = null, iceworldGPU = null, erangelGPU = null;
+let mainGPU = null, glassGPU = null, groundGPU = null, waterGPU = null, fxGPU = null, viviGPU = null, dust2GPU = null, iceworldGPU = null, erangelGPU = null, jsnuGPU = null;
+let jsnuHGrid = null, jsnuHMeta = null;
+function jsnuGroundY(x, z) {
+  if (!jsnuHGrid || !jsnuHMeta) return 0.0;
+  const { x0, z0, step, w, h } = jsnuHMeta;
+  const gx = Math.max(0, Math.min(w - 1.0001, (x - x0) / step));
+  const gz = Math.max(0, Math.min(h - 1.0001, (z - z0) / step));
+  const ix = gx | 0, iz = gz | 0;
+  const fx = gx - ix, fz = gz - iz;
+  const row0 = iz * w, row1 = row0 + w;
+  const h00 = jsnuHGrid[row0 + ix], h10 = jsnuHGrid[row0 + ix + 1];
+  const h01 = jsnuHGrid[row1 + ix], h11 = jsnuHGrid[row1 + ix + 1];
+  const h0 = h00 + (h10 - h00) * fx;
+  const h1 = h01 + (h11 - h01) * fx;
+  return (h0 + (h1 - h0) * fz) * 0.01;
+}
 const customGPUs = Object.create(null);
 let rainVAO = null, rainVertCount = 0, quadVAO = null, dummyTex = null, blackTex = null;
 
@@ -9702,7 +9721,7 @@ function buildErangelGPU() {
   return erangelGPU;
 }
 
-// ---------------- 五地图系统（雨夜听雨园 / 洪山万科广场 ViviLAND / 沙漠2 de_dust2 / 冰雪世界 fy_iceworld / 绝地海岛 Erangel） ----------------
+// ---------------- 六地图系统（雨夜听雨园 / 洪山万科广场 ViviLAND / 沙漠2 de_dust2 / 冰雪世界 fy_iceworld / 绝地海岛 Erangel / 江苏师大·泉山校区 JSNU） ----------------
 const MAPS = (() => {
   const LIST = {
     garden: {
@@ -9740,9 +9759,17 @@ const MAPS = (() => {
       modes: ['br', 'team', 'solo', 'zombie'],
       menuCam: { pos: [-142, 68, 72], target: [-30, 6, -15], fov: 50 * Math.PI / 180 },
     },
+    jsnu: {
+      id: 'jsnu', name: '江苏师大·泉山校区', shortName: '泉山校区',
+      tag: '1750m×1190m 3D数字校园吃鸡大图 · 敬文图书馆/钟楼/体育馆/食堂 · 18辆可驾载具',
+      daylight: true, far: 2600.0,
+      modes: ['br', 'team', 'solo', 'zombie'],
+      menuCam: { pos: [818, 86, -125], target: [620, 8, -285], fov: 50 * Math.PI / 180 },
+    },
   };
   let current = 'garden';
   let loading = null;
+  let loadingJsnu = null;
   function decodeB64(b64) {
     const s = atob(b64), n = s.length, a = new Uint8Array(n);
     for (let i = 0; i < n; i++) a[i] = s.charCodeAt(i);
@@ -9811,7 +9838,59 @@ const MAPS = (() => {
     viviGPU = { vao, count: idx.length, vertCount: pos.length / 3 };
     return viviGPU;
   }
+  function buildJsnuGPU(D) {
+    if (jsnuGPU) return jsnuGPU;
+    if (D.heightGrid && D.heightGrid.data) {
+      jsnuHGrid = new Int16Array(decodeB64(D.heightGrid.data));
+      jsnuHMeta = { x0: D.heightGrid.x0, z0: D.heightGrid.z0, step: D.heightGrid.step, w: D.heightGrid.w, h: D.heightGrid.h };
+    }
+    const pos = new Float32Array(decodeB64(D.positions));
+    const col = new Uint8Array(decodeB64(D.colors));
+    const idx = new Uint32Array(decodeB64(D.indices));
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const pb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+    gl.bufferData(gl.ARRAY_BUFFER, pos, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    const cb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, cb);
+    gl.bufferData(gl.ARRAY_BUFFER, col, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+    const ib = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    gl.bindVertexArray(null);
+    jsnuGPU = { vao, count: idx.length, vertCount: pos.length / 3 };
+    return jsnuGPU;
+  }
   function ensureLoaded(mapId) {
+    if (mapId === 'jsnu') {
+      if (window.__JSNU_DATA && jsnuGPU) return Promise.resolve(true);
+      if (loadingJsnu) return loadingJsnu;
+      loadingJsnu = new Promise((resolve, reject) => {
+        const done = () => {
+          try {
+            if (!window.__JSNU_DATA) throw new Error('未找到 jsnu_map.js 场景数据');
+            buildJsnuGPU(window.__JSNU_DATA);
+            resolve(true);
+          } catch (err) {
+            loadingJsnu = null;
+            reject(err);
+          }
+        };
+        if (window.__JSNU_DATA) { done(); return; }
+        const sc = document.createElement('script');
+        sc.src = './jsnu_map.js';
+        sc.async = true;
+        sc.onload = done;
+        sc.onerror = () => { loadingJsnu = null; reject(new Error('无法加载 jsnu_map.js，请确认文件位于 game.html 同目录')); };
+        document.head.appendChild(sc);
+      });
+      return loadingJsnu;
+    }
     if (mapId !== 'viviland') return Promise.resolve(true);
     if (window.__VIVILAND_DATA && viviGPU) return Promise.resolve(true);
     if (loading) return loading;
@@ -9838,11 +9917,16 @@ const MAPS = (() => {
   }
   async function select(mapId) {
     const id = LIST[mapId] ? mapId : 'garden';
-    if (id === 'viviland') {
+    if (id === 'viviland' || id === 'jsnu') {
       const hint = document.getElementById('map-load-tip');
-      if (hint) { hint.hidden = false; hint.textContent = '正在加载「洪山万科广场 ViviLAND」73万面三维场景…'; }
+      if (hint) {
+        hint.hidden = false;
+        hint.textContent = id === 'jsnu'
+          ? '正在加载「江苏师大·泉山校区」83万面 3D 数字校园…'
+          : '正在加载「洪山万科广场 ViviLAND」73万面三维场景…';
+      }
       try {
-        await ensureLoaded('viviland');
+        await ensureLoaded(id);
       } finally {
         if (hint) hint.hidden = true;
       }
@@ -9852,7 +9936,8 @@ const MAPS = (() => {
     if (id === 'erangel') buildErangelGPU();
     current = id;
     const customDef = LIST[id]?.custom ? LIST[id] : null;
-    if (typeof ARENA !== 'undefined' && ARENA.setMap) ARENA.setMap(id, customDef || window.__VIVILAND_DATA || null);
+    const mapPayload = customDef || (id === 'jsnu' ? window.__JSNU_DATA : window.__VIVILAND_DATA) || null;
+    if (typeof ARENA !== 'undefined' && ARENA.setMap) ARENA.setMap(id, mapPayload);
     if (typeof refreshMapSpawns === 'function') refreshMapSpawns();
     if (typeof SOUND !== 'undefined' && SOUND.setMapAmbience) SOUND.setMapAmbience(id);
     if (typeof syncMapMenuUI === 'function') syncMapMenuUI();
@@ -9957,6 +10042,7 @@ const MAPS = (() => {
     isDust2: () => current === 'dust2',
     isIceworld: () => current === 'iceworld',
     isErangel: () => current === 'erangel',
+    isJsnu: () => current === 'jsnu',
     isCustom: () => !!LIST[current]?.custom,
     isDaylight: () => LIST[current]?.daylight !== false,
     ensureLoaded,
@@ -10603,7 +10689,7 @@ function setCommonUniforms(P, vp, camPos, clipY, useRefl, w, h, timeSec) {
   if (u.uClipY) gl.uniform1f(u.uClipY, clipY);
   if (u.uUseRefl) gl.uniform1f(u.uUseRefl, useRefl);
   if (u.uQuality) gl.uniform1f(u.uQuality, QUALITY.get().shaderLevel);
-  if (u.uDaylight) gl.uniform1f(u.uDaylight, MAPS.isErangel() ? 4.0 : (MAPS.isIceworld() ? 3.0 : (MAPS.isDust2() ? 2.0 : (MAPS.isDaylight() ? 1.0 : 0.0))));
+  if (u.uDaylight) gl.uniform1f(u.uDaylight, (MAPS.isErangel() || MAPS.isJsnu()) ? 4.0 : (MAPS.isIceworld() ? 3.0 : (MAPS.isDust2() ? 2.0 : (MAPS.isDaylight() ? 1.0 : 0.0))));
   if (u.uResolution) gl.uniform2f(u.uResolution, w, h);
   if (u.uFogColor) gl.uniform3fv(u.uFogColor, FOG_LINEAR);
   if (u.uLightPos) gl.uniform4fv(u.uLightPos, lightPosArr);
@@ -10877,10 +10963,12 @@ function drawZonePass(VP, camPos) {
   }
 
   // 2) 当前缩圈高耸 3D 电网毒圈光幕墙 + 地面电光边界环
-  gl.uniform3f(u.uCenter, z.cx, floorY, z.cz);
+  const isJsnuZone = ARENA.mapId === 'jsnu';
+  const isBrTallZone = isJsnuZone || ARENA.mapId === 'erangel';
+  gl.uniform3f(u.uCenter, z.cx, isJsnuZone ? -15.0 : floorY, z.cz);
   gl.uniform1f(u.uRadius, z.r);
-  gl.uniform1f(u.uHeight, ARENA.mapId === 'viviland' ? 44.0 : 16.0);
-  gl.uniform1f(u.uRingWidth, ARENA.mapId === 'viviland' ? 1.35 : 0.55);
+  gl.uniform1f(u.uHeight, isJsnuZone ? 140.0 : (ARENA.mapId === 'erangel' ? 72.0 : (ARENA.mapId === 'viviland' ? 44.0 : 16.0)));
+  gl.uniform1f(u.uRingWidth, isBrTallZone ? 2.4 : (ARENA.mapId === 'viviland' ? 1.35 : 0.55));
   if (out > 0.5) gl.uniform3f(u.uColor, 1.25, 0.34, 1.65);
   else gl.uniform3f(u.uColor, 0.14, 0.82, 1.95);
   gl.uniform1f(u.uIsTarget, 0.0);
@@ -10898,6 +10986,7 @@ function renderFrame() {
   const isDust2 = MAPS.isDust2() && !!dust2GPU;
   const isIceworld = MAPS.isIceworld() && !!iceworldGPU;
   const isErangel = MAPS.isErangel() && !!erangelGPU;
+  const isJsnu = MAPS.isJsnu() && !!jsnuGPU;
   const customGpu = MAPS.isCustom() ? customGPUs[MAPS.current] : null;
   const isDay = MAPS.isDaylight();
   if (!isDay) updateActiveLights();
@@ -10980,6 +11069,17 @@ function renderFrame() {
     gl.useProgram(progMesh.prog);
     setCommonUniforms(progMesh, VP, camCur.pos, -999, 0.0, W, H, simTime);
     drawBatch(erangelGPU, progMesh);
+    if (typeof drawBotsPass === 'function') drawBotsPass(VP, camCur.pos, W, H);
+    drawZonePass(VP, camCur.pos);
+  } else if (isJsnu) {
+    // 江苏师大·泉山校区 (JSNU 1750m×1190m) 3D 数字校园吃鸡大地图 + 载具 + 安全区毒圈蓝幕
+    gl.useProgram(progVivi.prog);
+    gl.uniformMatrix4fv(progVivi.u.uVP, false, VP);
+    gl.uniform3fv(progVivi.u.uCamPos, camCur.pos);
+    gl.uniform1f(progVivi.u.uFogFactor, GAME.phase === 'MENU' || GAME.phase === 'VIEW' ? 0.00028 : 0.00048);
+    gl.bindVertexArray(jsnuGPU.vao);
+    gl.drawElements(gl.TRIANGLES, jsnuGPU.count, gl.UNSIGNED_INT, 0);
+    gl.bindVertexArray(null);
     if (typeof drawBotsPass === 'function') drawBotsPass(VP, camCur.pos, W, H);
     drawZonePass(VP, camCur.pos);
   } else if (customGpu) {
@@ -11261,6 +11361,7 @@ window.__app = {
         water: waterGPU ? waterGPU.vertCount : 0,
         fx: fxGPU ? fxGPU.vertCount : 0,
         vivi: viviGPU ? viviGPU.vertCount : 0,
+    jsnu: jsnuGPU ? jsnuGPU.vertCount : 0,
       },
       lightsTotal: lights.length,
       lightsUsed: activeLights,
@@ -11513,6 +11614,7 @@ const ARENA = (() => {
       return viviFloorY;
     }
     if (mapId === 'erangel') return typeof erangelGroundY === 'function' ? erangelGroundY(x, z, refY) : 0.0;
+    if (mapId === 'jsnu') return typeof jsnuGroundY === 'function' ? jsnuGroundY(x, z) : 0.0;
     if (mapId === 'dust2') return typeof dust2GroundY === 'function' ? dust2GroundY(x, z) : 0.04;
     if (mapId === 'iceworld') return 0.0;
     if (typeof MAPS !== 'undefined' && MAPS.isCustom()) return MAPS.get()?.floorY ?? 0.04;
@@ -11550,6 +11652,7 @@ const ARENA = (() => {
       if (typeof erangelIsRoad === 'function' && erangelIsRoad(x, z)) return 'stone';
       return 'stone';
     }
+    if (mapId === 'jsnu') return 'stone';
     if (mapId === 'dust2') {
       if ((x >= -48 && x <= -22.5 && z >= -16.5 && z <= 24.5) || (x >= -22.5 && x <= -11.5 && z >= -11.5 && z <= 4.5) || (x >= 22.5 && x <= 37.5 && z >= 11 && z <= 23.5)) return 'indoor';
       return 'stone';
@@ -11592,7 +11695,7 @@ const ARENA = (() => {
       }
     }
     const checkBand = y !== undefined && h !== undefined;
-    const isDust2 = mapId === 'dust2' || mapId === 'erangel';
+    const isDust2 = mapId === 'dust2' || mapId === 'erangel' || mapId === 'jsnu';
     const baseY = !checkBand && isDust2 ? (y !== undefined ? Math.max(groundY(x, z, y), y) : groundY(x, z)) : 0;
     if (sGrid) {
       const ix0 = Math.floor((x - rad) / SGRID_CELL), ix1 = Math.floor((x + rad) / SGRID_CELL);
@@ -12378,6 +12481,37 @@ const ARENA = (() => {
           }
         }
       }
+    } else if (id === 'jsnu' && viviData) {
+      mapId = 'jsnu';
+      const b = viviData.bounds || [-875, -595, 875, 595];
+      BOUNDS = { x0: b[0], x1: b[2], z0: b[1], z1: b[3] };
+      BOUND = Math.max(Math.abs(b[0]), Math.abs(b[2]), Math.abs(b[1]), Math.abs(b[3]));
+      for (const row of (viviData.collisionBoxes || [])) {
+        block(row[0], row[1], row[2], row[3], row[4], row[5], 'jsnu-building');
+      }
+      buildSpatialGrid();
+      const wps = viviData.waypoints || {};
+      const keys = Object.keys(wps).filter(k => !blocked(wps[k][0], wps[k][1], 0.42));
+      for (const k of keys) { NODE[k] = { id: k, x: wps[k][0], z: wps[k][1] }; ADJ[k] = []; }
+      const edgeOk = (p, q) => {
+        const dist = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        const n = Math.max(6, Math.ceil(dist / 2.2));
+        for (let s = 1; s < n; s++) {
+          const t = s / n;
+          const sx = p[0] + (q[0] - p[0]) * t, sz = p[1] + (q[1] - p[1]) * t;
+          if (blocked(sx, sz, 0.36)) return false;
+        }
+        return true;
+      };
+      for (let i = 0; i < keys.length; i++) {
+        for (let j = i + 1; j < keys.length; j++) {
+          const a = keys[i], c = keys[j];
+          const d = Math.hypot(wps[a][0] - wps[c][0], wps[a][1] - wps[c][1]);
+          if (d <= 125 && edgeOk(wps[a], wps[c])) {
+            EDGES.push([a, c]); ADJ[a].push(c); ADJ[c].push(a);
+          }
+        }
+      }
     } else if (viviData && viviData.custom) {
       mapId = id;
       const b = viviData.bounds || { x0: -45, x1: 45, z0: -45, z1: 45 };
@@ -12465,6 +12599,16 @@ function refreshMapSpawns() {
       ...pPts.map(([x, z], i) => ({ id: 'EP' + i, x, z, yaw: 90, pitch: 0, team: 0 })),
       ...sPts.map(([x, z], i) => ({ id: 'ES' + i, x, z, yaw: 270, pitch: 0, team: 1 })),
     ];
+  } else if (ARENA.mapId === 'jsnu') {
+    // 江苏师大·泉山校区团队据点：东门钟楼广场 vs 体育馆第一食堂广场
+    const t0Ids = ['J2', 'J3', 'J51', 'J63', 'J65'].filter(id => ARENA.NODE[id]);
+    const t1Ids = ['J45', 'J46', 'J66', 'J38', 'J39'].filter(id => ARENA.NODE[id]);
+    const fallback = Object.values(ARENA.NODE);
+    const t0 = (t0Ids.length >= 5 ? t0Ids.map(id => ARENA.NODE[id]) : fallback.slice(0, 5))
+      .map(n => ({ ...n, yaw: 270, pitch: 0, team: 0 }));
+    const t1 = (t1Ids.length >= 5 ? t1Ids.map(id => ARENA.NODE[id]) : fallback.slice(5, 10))
+      .map(n => ({ ...n, yaw: 90, pitch: 0, team: 1 }));
+    TEAM_HOME = [...t0, ...t1];
   } else if (MAPS.isCustom() && MAPS.get()?.spawns) {
     const sp = MAPS.get().spawns;
     TEAM_HOME = [...(sp.team0 || []), ...(sp.team1 || [])].map((p, i) => ({
@@ -12478,10 +12622,11 @@ function refreshMapSpawns() {
 }
 refreshMapSpawns();
 function soloSpawn(rng, others, last) {
-  const isErangel = ARENA.mapId === 'erangel';
+  const isJsnu = ARENA.mapId === 'jsnu';
+  const isErangel = ARENA.mapId === 'erangel' || isJsnu;
   const isLarge = ARENA.mapId === 'viviland' || isErangel;
-  const maxDistCap = isErangel ? 190 : (isLarge ? 95 : 30);
-  const minSpread = isErangel ? 26 : (isLarge ? 14 : 6);
+  const maxDistCap = isJsnu ? 320 : (isErangel ? 190 : (isLarge ? 95 : 30));
+  const minSpread = isJsnu ? 42 : (isErangel ? 26 : (isLarge ? 14 : 6));
   const ranked = SOLO_SPAWNS.filter(p => p.id !== last).map(p => {
     const distance = Math.min(maxDistCap, ...others.map(a => Math.hypot(a.x - p.x, a.z - p.z)));
     const exposed = others.filter(a => Math.hypot(a.x - p.x, a.z - p.z) < (isLarge ? 20 : 12) &&
@@ -13966,7 +14111,7 @@ const BOTS = (() => {
     bots.length = 0;
     const isTeam = mode === 'team' || mode === 'headshot' || mode === 'elim' || mode === 'bomb';
     const isBio = mode === 'zombie';
-    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel';
+    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu';
     const baseHp = isBio ? 100 : (isLarge ? 85 : BOT_CFG.hp);
     const picks = (typeof CHARS !== 'undefined') ? CHARS.pickBotChars(PLAYER.S.charId || CHARS.selected, positions.length) : [];
     const halfTeam = Math.floor(positions.length / 2);
@@ -14011,7 +14156,7 @@ const BOTS = (() => {
   }
 
   function respawn(b, {x, z, yaw, id: spawnId}) {
-    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel';
+    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu';
     const baseHp = isLarge ? 85 : BOT_CFG.hp;
     const prevWeapon = b.weapon && b.weapon !== 'knife' ? b.weapon : 'ak47';
     const wSpec = WEAPONS[prevWeapon] || WEAPON;
@@ -14186,18 +14331,19 @@ const BOTS = (() => {
   }
 
   function botViewDist(b) {
-    if (ARENA.mapId === 'erangel') return (b.weapon === 'awp' || b.weapon === 'scout') ? 130 : 88;
+    if (ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu') return (b.weapon === 'awp' || b.weapon === 'scout') ? 135 : 92;
     if (ARENA.mapId === 'viviland') return b.weapon === 'awp' ? 84 : 60;
     if (ARENA.mapId === 'dust2') return (b.weapon === 'awp' || b.weapon === 'scout') ? 74 : 56;
     return BOT_CFG.viewDist;
   }
   function botEngageDist(b) {
     if (b.isZombie) return 2.65;
-    if (ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel') {
+    if (ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu') {
+      const isBrBig = ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu';
       if (b.weapon === 'knife') return 2.35;
-      if (b.weapon === 'awp' || b.weapon === 'scout') return ARENA.mapId === 'erangel' ? 115 : 72;
+      if (b.weapon === 'awp' || b.weapon === 'scout') return isBrBig ? 118 : 72;
       if (b.weapon === 'pistol' || b.weapon === 'glock' || b.weapon === 'deagle') return 36;
-      return ARENA.mapId === 'erangel' ? 72 : 46;
+      return isBrBig ? 75 : 46;
     }
     if (ARENA.mapId === 'dust2' || ARENA.mapId === 'iceworld') {
       if (b.weapon === 'knife') return 2.35;
@@ -14237,7 +14383,7 @@ const BOTS = (() => {
       return;
     }
     if (b.reloadLeft > 0 || b.ammo <= 0) return;
-    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel';
+    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu';
     const wSpec = (isLarge && WEAPONS[b.weapon]) ? WEAPONS[b.weapon] : WEAPON;
     const origin = [b.x, b.y + BOT_CFG.eye, b.z];
     const dist = Math.hypot(target.x - b.x, target.z - b.z);
@@ -14322,7 +14468,7 @@ const BOTS = (() => {
 
   function update(dt, rng, ctx) {
     const actors = [ctx.player, ...bots];
-    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel';
+    const isLarge = ARENA.mapId === 'viviland' || ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu';
     const isBr = ctx.mode === 'br';
     const isBio = ctx.mode === 'zombie';
     const df = BOT_DIFF.get();
@@ -14570,8 +14716,8 @@ const BOTS = (() => {
           b.bombPlantT = 0; b.bombDefuseT = 0;
         }
       }
-      // ---- 吃鸡模式艾伦格 BOT 寻车驾驶（跑毒转移 / 无线电进圈 / 远距拉点）----
-      if (isBr && ARENA.mapId === 'erangel' && typeof VEHICLES !== 'undefined' && b.state !== 'IDLE' && !sees) {
+      // ---- 吃鸡模式大地图 BOT 寻车驾驶（跑毒转移 / 无线电进圈 / 远距拉点）----
+      if (isBr && (ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu') && typeof VEHICLES !== 'undefined' && b.state !== 'IDLE' && !sees) {
         const wantDriveZone = (mustRunZone && zone && zoneDist > zone.r + 12) || (b.radioOrder === 'zone' && zone && zoneDist > 42);
         const wantDriveRoam = b.squadId > 0 && b.weapon !== 'knife' && b.stateT > 4.0 && (!zone || zoneDist > 38);
         if (wantDriveZone || wantDriveRoam) {
@@ -17487,9 +17633,10 @@ const SOUND = (() => {
     if (!ac) return;
     const t = ac.currentTime;
     master.gain.setTargetAtTime(muted ? 0 : 0.68, t, 0.018);
-    // 听雨园为雨声，洪山万科广场/沙漠2为轻柔日间微风
-    const ambLevel = (curMap === 'viviland' || curMap === 'dust2' || curMap === 'erangel') ? 0.020 : 0.10;
-    if (rainFilter) rainFilter.frequency.setTargetAtTime((curMap === 'viviland' || curMap === 'dust2' || curMap === 'erangel') ? 680 : 2600, t, 0.12);
+    // 听雨园为雨声，洪山万科广场/沙漠2/绝地海岛/泉山校区为轻柔日间微风
+    const isDayAmb = curMap === 'viviland' || curMap === 'dust2' || curMap === 'erangel' || curMap === 'jsnu';
+    const ambLevel = isDayAmb ? 0.020 : 0.10;
+    if (rainFilter) rainFilter.frequency.setTargetAtTime(isDayAmb ? 680 : 2600, t, 0.12);
     rain.gain.setTargetAtTime((mode === 'PLAYING' || mode === 'VIEW') ? ambLevel : 0, t, 0.10);
     effects.gain.setTargetAtTime(mode === 'PLAYING' ? 1 : 0, t, 0.025);
   };
@@ -17675,7 +17822,7 @@ const SOUND = (() => {
     } else if (kind === 'enemyShot' || kind === 'remote') {
       const gunKey = resolveGunKey(opts?.weapon, !!opts?.suppressed);
       const isHeavy = gunKey === 'awp' || gunKey === 'm3' || gunKey === 'deagle' || gunKey === 'm249';
-      const maxReach = opts?.melee ? 12 : (gunKey === 'awp' ? 160 : (ARENA.mapId === 'erangel' ? 140 : (ARENA.mapId === 'viviland' || ARENA.mapId === 'dust2' ? 92 : 56)));
+      const maxReach = opts?.melee ? 12 : (gunKey === 'awp' ? 160 : ((ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu') ? 140 : (ARENA.mapId === 'viviland' || ARENA.mapId === 'dust2' ? 92 : 56)));
       const sp = origin ? spatial(origin, maxReach) : { d: 8, pan: 0, occ: false };
       if (!sp) return;
       const throttleKey = 'shot_' + (opts?.botId ?? 'any');
@@ -19703,12 +19850,13 @@ const GAME = (() => {
     sync();
   }
   function spawnBattleRoyaleLoot() {
-    // 吃鸡模式战术物资分布：艾伦格大地图按全岛建筑室内房间 + 2F + 野外战略点丰富刷新；其他地图稀疏均匀刷新
+    // 吃鸡模式战术物资分布：艾伦格/泉山校区大地图丰富刷新；其他地图稀疏均匀刷新
     const nodes = Object.values(ARENA.NODE);
     const isErangel = ARENA.mapId === 'erangel';
-    const isLarge = ARENA.mapId === 'viviland' || isErangel;
-    const maxLoot = isErangel ? 190 : (isLarge ? 60 : 24);
-    const minDist = isErangel ? 3.8 : (isLarge ? 8.5 : 5.0);
+    const isJsnu = ARENA.mapId === 'jsnu';
+    const isLarge = ARENA.mapId === 'viviland' || isErangel || isJsnu;
+    const maxLoot = isJsnu ? 210 : (isErangel ? 190 : (isLarge ? 60 : 24));
+    const minDist = isJsnu ? 5.2 : (isErangel ? 3.8 : (isLarge ? 8.5 : 5.0));
     const placed = [];
     const canPlace = (x, z, refY) => {
       if (ARENA.blocked(x, z, 0.32, refY, 1.4)) return false;
@@ -19758,11 +19906,12 @@ const GAME = (() => {
       const j = Math.floor(rng() * (i + 1));
       const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
     }
-    for (let pass = 0; pass < 2 && DROPS.items.length < maxLoot; pass++) {
+    const passCount = isJsnu ? 3 : 2;
+    for (let pass = 0; pass < passCount && DROPS.items.length < maxLoot; pass++) {
       for (let i = 0; i < order.length && DROPS.items.length < maxLoot; i++) {
         const n = order[i];
         const ang = rng() * Math.PI * 2;
-        const rad = 1.6 + rng() * (isLarge ? 3.8 : 2.0);
+        const rad = 1.6 + rng() * (isJsnu ? 8.5 : (isLarge ? 3.8 : 2.0));
         const lx = n.x + Math.cos(ang) * rad, lz = n.z + Math.sin(ang) * rad;
         if (!canPlace(lx, lz)) continue;
         const roll = rng();
@@ -19796,6 +19945,28 @@ const GAME = (() => {
     return best || [Math.max(b.x0 + mx, Math.min(b.x1 - mx, (b.x0 + b.x1) * 0.5)), Math.max(b.z0 + mz, Math.min(b.z1 - mz, (b.z0 + b.z1) * 0.5))];
   }
   function createBrZone() {
+    if (ARENA.mapId === 'jsnu') {
+      // 江苏师大·泉山校区决赛圈候选：敬文图书馆 / 体育馆 / 游泳馆 / 钟楼 / 静远楼 / 食堂 / 教学楼广场
+      const lms = (window.__JSNU_DATA && Array.isArray(window.__JSNU_DATA.landmarks) && window.__JSNU_DATA.landmarks.length)
+        ? window.__JSNU_DATA.landmarks.slice(0, 14).map(l => [l.x, l.z])
+        : [[685, -209], [534, -282], [294, -64], [283, -169], [162, 243], [-148, -24]];
+      const raw = lms[Math.floor(rng() * lms.length) % lms.length];
+      const pick = clampBrCenter(raw[0], raw[1], 65);
+      const prep = 42;
+      return {
+        cx: pick[0], cz: pick[1], targetCx: pick[0], targetCz: pick[1],
+        rStart: 920, rEnd: 14, r: 920, targetR: 480,
+        prep, active: false, announcedActive: false, phase: 'prep',
+        stage: 0, shrinking: false, stageLeft: prep, dps: 0, dmgTimer: 0,
+        stages: [
+          { wait: 25, shrink: 60, rFrom: 920, rTo: 480, dps: 2 },
+          { wait: 22, shrink: 58, rFrom: 480, rTo: 240, dps: 3 },
+          { wait: 20, shrink: 55, rFrom: 240, rTo: 105, dps: 5 },
+          { wait: 16, shrink: 50, rFrom: 105, rTo: 42,  dps: 8 },
+          { wait: 14, shrink: 45, rFrom: 42,  rTo: 14,  dps: 12 },
+        ],
+      };
+    }
     if (ARENA.mapId === 'erangel') {
       // 绝地海岛经典安全区决赛圈候选：P城 / 学校 / G港 / Y城 / 农场 / 军事基地 / 西村
       const centers = [[-75, -15], [22, -35], [-155, -135], [140, -125], [155, 25], [-165, 35], [0, 185], [0, 20]];
@@ -20064,13 +20235,13 @@ const GAME = (() => {
     S.steps = S.elapsed = S.roundBreak = 0; S.showBuy = false; S.showRadio = false; S.radio = null; S.spectateIdx = 0;
     rng = mulberry32((S.seed + Math.imul(S.round - 1, 0x9e3779b9)) >>> 0);
     spawnRng = mulberry32((S.seed ^ Math.imul(soloMatch, 0x85ebca6b)) >>> 0);
-    const isErangel = ARENA.mapId === 'erangel';
-    const isLarge = ARENA.mapId === 'viviland' || isErangel;
+    const isBrBig = ARENA.mapId === 'erangel' || ARENA.mapId === 'jsnu';
+    const isLarge = ARENA.mapId === 'viviland' || isBrBig;
     const positions = isTeamMode() ? TEAM_HOME : [];
     let brSquadSummary = null;
     if (!isTeamMode()) {
       if (S.mode === 'br') {
-        const totalCount = isErangel ? 60 : (isLarge ? 36 : 16);
+        const totalCount = isBrBig ? 60 : (isLarge ? 36 : 16);
         const myMates = Math.max(0, Math.min(4, S.brTeammates || 0));
         const clusterAround = (anchor, idxOffset, squadId, squadSize, isLoneWolf) => {
           for (let tries = 0; tries < 18; tries++) {
@@ -20122,6 +20293,7 @@ const GAME = (() => {
     GRENADES.clear();
     if (typeof VEHICLES !== 'undefined') {
       if (ARENA.mapId === 'erangel' && typeof ERANGEL_DATA !== 'undefined') VEHICLES.reset(ERANGEL_DATA.vehicleSpawns);
+      else if (ARENA.mapId === 'jsnu' && window.__JSNU_DATA?.vehicleSpawns) VEHICLES.reset(window.__JSNU_DATA.vehicleSpawns);
       else VEHICLES.clear();
     }
     P.vehicleId = null;
@@ -20183,6 +20355,7 @@ const GAME = (() => {
         : `吃鸡开局 · 搜刮枪械与急救包（按 4 回血，按 F 驾驶载具，按 M 缩放雷达）`;
       HUD.pushFeed(sqInfo, 'win');
       if (ARENA.mapId === 'erangel') HUD.pushFeed('🚙 绝地海岛公路停有 UAZ / 轿车 / 蹦蹦车，靠近按 [F] 即可驾驶！', 'win');
+      else if (ARENA.mapId === 'jsnu') HUD.pushFeed('🚙 泉山校区道路停有 18 辆 UAZ / 轿车 / 蹦蹦车，靠近按 [F] 即可驾驶！', 'win');
     }
     if (S.headshotOnly) {
       HUD.pushFeed(`🎯 已开启【爆头战】规则：仅击中头部造成伤害，打身体 0 伤害！`, 'win');
@@ -21541,11 +21714,12 @@ const HUD = (() => {
     const isDust2 = state.map === 'dust2';
     const isIce = state.map === 'iceworld';
     const isErangel = state.map === 'erangel';
+    const isJsnu = state.map === 'jsnu';
     const isBr = state.mode === 'br';
     const isTeam = state.mode === 'team' || state.mode === 'headshot' || state.mode === 'elim' || state.mode === 'bomb';
     const rad = Math.min(74, Math.max(54, Math.round(Math.min(ovW, ovH) * 0.11)));
     const rcx = 22 + rad, rcy = 20 + rad;
-    const worldRange = isErangel ? (radarWide ? 310 : 125) : (isVivi ? (radarWide ? 165 : 78) : (isDust2 ? (radarWide ? 72 : 42) : (isIce ? (radarWide ? 36 : 24) : (MAPS.isCustom() ? (radarWide ? Math.max(48, ARENA.BOUND * 1.45) : Math.max(26, ARENA.BOUND * 0.85)) : (radarWide ? 32 : 18)))));
+    const worldRange = isJsnu ? (radarWide ? 620 : 195) : (isErangel ? (radarWide ? 310 : 125) : (isVivi ? (radarWide ? 165 : 78) : (isDust2 ? (radarWide ? 72 : 42) : (isIce ? (radarWide ? 36 : 24) : (MAPS.isCustom() ? (radarWide ? Math.max(48, ARENA.BOUND * 1.45) : Math.max(26, ARENA.BOUND * 0.85)) : (radarWide ? 32 : 18))))));
     const scale = rad / worldRange;
     const yaw = (p.yaw || 0) * Math.PI / 180;
     const fwdX = Math.sin(yaw), fwdZ = Math.cos(yaw);
@@ -21582,7 +21756,7 @@ const HUD = (() => {
     ctx.lineWidth = 0.8;
     for (let i = 0; i < boxes.length; i++) {
       const b = boxes[i];
-      if (b.y1 < 1.05 || b.y0 >= 2.8 || b.tag === 'dust-plat') continue;
+      if (b.tag !== 'jsnu-building' && (b.y1 < 1.05 || b.y0 >= 2.8 || b.tag === 'dust-plat')) continue;
       const mx = (b.x0 + b.x1) * 0.5, mz = (b.z0 + b.z1) * 0.5;
       const halfSpan = Math.hypot(b.x1 - b.x0, b.z1 - b.z0) * 0.5;
       if (Math.hypot(mx - p.x, mz - p.z) > worldRange + halfSpan + 4) continue;
@@ -21619,6 +21793,14 @@ const HUD = (() => {
       for (const lm of ERANGEL_DATA.landmarks) {
         const [lx, ly] = toRadar(lm.x, lm.z);
         if (Math.hypot(lx - rcx, ly - rcy) < rad - 8) ctx.fillText(lm.name, lx, ly);
+      }
+    } else if (isJsnu && window.__JSNU_DATA?.landmarks) {
+      ctx.font = '700 8.5px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = 'rgba(176, 232, 255, 0.88)';
+      for (const lm of window.__JSNU_DATA.landmarks) {
+        const [lx, ly] = toRadar(lm.x, lm.z);
+        if (Math.hypot(lx - rcx, ly - rcy) < rad - 10) ctx.fillText(lm.name, lx, ly);
       }
     }
     if (isBr && state.zone && state.zone.active) {
