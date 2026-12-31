@@ -1,0 +1,374 @@
+{
+  "game_sha256": "2ed39166fc2ff1d6a287c60461ae385b1a74530612f9edf5515cf2924d5809ba",
+  "source_sha256": "b8e1856c2a4059a88936c9d9dbf2f8f471396e8c2227ae6168f5154ee5c02cd3",
+  "old_entry_sha256": "d3f7debce35587699385417dda4ef9b7185064097bee9592b82645a2ee503036",
+  "reused_style": {
+    "live_lines": [
+      9,
+      171
+    ],
+    "sha256": "26be85d02c47add2ea475a1788e42bda4313782c2b1213eccd80560515df96a8"
+  },
+  "regions": {
+    "garden_walls_and_moon_gate": [
+      {
+        "original_lines": [
+          4158,
+          4159
+        ],
+        "live_lines": [
+          4268,
+          4269
+        ],
+        "sha256": "793258b704b836156e1c1fedb7f23e038a0516500739c446581318b8b0e88e6a",
+        "excerpt": "  whiteWall(b, -20.2, -0.5, -20.2, -20.2, gy, 2.7, 0.28);\n  whiteWall(b, -20.2, -20.2, -3.5, -20.2, gy, 2.7, 0.28);"
+      },
+      {
+        "original_lines": [
+          4174,
+          4178
+        ],
+        "live_lines": [
+          4284,
+          4288
+        ],
+        "sha256": "a6c21e7f84cf5f42fa2564fdc1b56c8a0947b22ec46fd00332fd35f677351232",
+        "excerpt": "  b.pushMat(M4.trs(-3.5, 0, -7.6, 0, Math.PI/2, 0));\n  moonGateWall(b, 0, 0, 6.4, gy + 2.65, 1.12, gy);\n  b.pop();\n  // Tall white wall segments north of moon gate along east boundary + leak windows\n  whiteWall(b, -3.5, -10.8, -3.5, -20.2, gy, 2.65, 0.28);"
+      }
+    ],
+    "convenience_east_of_garden": [
+      {
+        "original_lines": [
+          4329,
+          4334
+        ],
+        "live_lines": [
+          4443,
+          4448
+        ],
+        "sha256": "5a8ab10cb821f77a0245b2215908d611124f8c936ab113f3aa9d744d76e935ce",
+        "excerpt": "function buildConvenience(b, gb, gGround) {\n  const yF = 0.13, ceilY = 3.32;\n  const poly = [[5.5, -6.8], [12.5, -6.8], [12.5, 0], [7.7, 0], [5.5, -2.2]];\n  // interior raised floor slab (zone 3 glossy tile)\n  b.extrudePoly(poly, 0.04, yF - 0.005, { col: C('#d9d5cb'), param: 0.4 });\n  addFlatPoly(gGround, poly, yF, { mode: 3 });"
+      },
+      {
+        "original_lines": [
+          4360,
+          4382
+        ],
+        "live_lines": [
+          4474,
+          4496
+        ],
+        "sha256": "4089c2566c2599e1f8e8aa9d25d78f406493dc2326216192ddbfb014ccb6e0c0",
+        "excerpt": "  // Walls behind (opaque outer building envelope) except glass fronts:\n  // North wall (z=-6.8), East wall (x=12.5), upper bulkheads, lower window sills, pillars\n  b.box(9.0, 1.7, -6.74, 7.0, 3.3, 0.14, { col: C('#d8d5ce'), param: 0.8 }); // north wall (indoor side warm cream)\n  b.box(12.44, 1.7, -3.4, 0.14, 3.3, 6.8, { col: C('#e2dfd6'), param: 0.8 }); // east wall\n  // indoor decorative wall band on north wall (brand green stripe)\n  b.box(9.0, 2.75, -6.66, 6.9, 0.16, 0.01, { col: C('#009e60'), param: 0.5, occ: false });\n\n  // Sill walls (height 0.62) + top fascia beams (y 2.98 to 3.32) along glass fronts\n  // South face z=0 from x=8.05 to 12.2\n  b.box(10.125, yF + 0.31, -0.08, 4.15, 0.62, 0.16, { col: C('#aeb6be'), param: 0.5 });\n  b.box(10.125, yF + 0.04, -0.08, 4.15, 0.08, 0.18, { col: C('#4a5058'), param: 0.4 }); // skirting\n  b.box(10.125, 3.15, -0.08, 4.3, 0.34, 0.18, { col: C('#aeb6be'), param: 0.5 });\n  // South columns\n  b.box(7.88, 1.72, -0.08, 0.34, 3.3, 0.34, { col: C('#b4bcc4'), param: 0.45 });\n  b.box(12.35, 1.72, -0.08, 0.3, 3.3, 0.3, { col: C('#b4bcc4'), param: 0.45 });\n  // West face x=5.5 from z=-5.4 to -2.2\n  b.box(5.58, yF + 0.31, -3.8, 0.16, 0.62, 3.2, { col: C('#aeb6be'), param: 0.5 });\n  b.box(5.58, yF + 0.04, -3.8, 0.18, 0.08, 3.2, { col: C('#4a5058'), param: 0.4 });\n  b.box(5.58, 3.15, -3.8, 0.18, 0.34, 3.3, { col: C('#aeb6be'), param: 0.5 });\n  // West north solid wall section (for vending machine outside) z -6.8..-5.4\n  b.box(5.56, 1.72, -6.1, 0.14, 3.3, 1.4, { col: C('#e2e4e2'), param: 0.5 });\n  // Corner pillar at E (5.5,-2.2)\n  b.box(5.55, 1.72, -2.24, 0.28, 3.3, 0.28, { col: C('#b4bcc4'), param: 0.45 });"
+      }
+    ]
+  },
+  "live_connections": {
+    "garden_collision": {
+      "lines": [
+        7234,
+        7239
+      ],
+      "excerpt": "  block(-20.34, -20.06, -20.2, -0.5, 0, 2.92, 'garden-west-wall');\n  block(-20.2, -3.5, -20.34, -20.06, 0, 2.92, 'garden-north-wall');\n  block(-3.64, -3.36, -20.2, -10.8, 0, 2.87, 'garden-east-wall-n');\n  // 4 月洞门墙（x∈[-3.9,-3.1] 且 |z+7.6|≤1.0 留通行廊，实现为 2 段 AABB）\n  block(-3.64, -3.36, -10.8, -8.6, 0, 2.87, 'moon-gate-wall-a');\n  block(-3.64, -3.36, -6.6, -4.4, 0, 2.87, 'moon-gate-wall-b');"
+    },
+    "store_collision": {
+      "lines": [
+        7270,
+        7281
+      ],
+      "excerpt": "  block(5.5, 12.5, -6.8, -6.66, 0, 3.0, 'conv-north');\n  block(12.36, 12.5, -6.8, 0, 0, 3.0, 'conv-east');\n  block(7.7, 12.5, -0.14, 0, 0, 3.0, 'conv-south-glass');\n  block(5.5, 5.64, -6.8, -2.2, 0, 3.0, 'conv-west');\n  // 16 便利店斜切入口：门洞 1.6m 居中（中心（6.6,-1.1））→ 两侧斜墙 SEG\n  seg(7.7, 0, 7.166, -0.534, 0.07, 0, 3.0, 'conv-diag-a');\n  seg(6.034, -1.666, 5.5, -2.2, 0.07, 0, 3.0, 'conv-diag-b');\n  // 17 便利店货架 / 收银台（室内掩体，落于 x∈[6.0,11.6] × z∈[-6.3,-1.4]）\n  block(6.3, 9.0, -4.6, -4.2, 0, 1.5, 'conv-shelf-a');\n  block(9.6, 11.4, -4.6, -4.2, 0, 1.5, 'conv-shelf-b');\n  block(8.0, 8.4, -3.4, -1.8, 0, 1.5, 'conv-shelf-c');\n  block(10.6, 11.4, -1.8, -1.4, 0, 1.05, 'conv-counter');"
+    },
+    "active_collision": {
+      "lines": [
+        7364,
+        7371
+      ],
+      "excerpt": "  function blocked(x, z, r) {\n    const rad = r === undefined ? RADIUS : r;\n    if (x < -BOUND + rad || x > BOUND - rad || z < -BOUND + rad || z > BOUND - rad) return true;\n    for (let i = 0; i < AABB.length; i++) if (pointInCollider(AABB[i], x, z, rad)) return true;\n    for (let i = 0; i < CIRCLE.length; i++) if (pointInCollider(CIRCLE[i], x, z, rad)) return true;\n    for (let i = 0; i < SEG.length; i++) if (pointInCollider(SEG[i], x, z, rad)) return true;\n    return false;\n  }"
+    },
+    "player_move": {
+      "lines": [
+        7672,
+        7683
+      ],
+      "excerpt": "  function tryMove(nx, nz) {\n    S.blockedByMap = false;\n    const stepOk = (tx, tz) => {\n      if (ARENA.blocked(tx, tz, RADIUS)) { S.blockedByMap = true; return false; }\n      const gyNew = ARENA.groundY(tx, tz);\n      const rise = gyNew - S.y;\n      if (rise > ARENA.STEP_MAX && S.vy <= 0.01) return false;\n      return true;\n    };\n    let movedX = false, movedZ = false;\n    if (nx !== S.x && stepOk(nx, S.z)) { S.x = nx; movedX = true; }\n    if (nz !== S.z && stepOk(S.x, nz)) { S.z = nz; movedZ = true; }"
+    },
+    "geometry_build": {
+      "lines": [
+        7107,
+        7108
+      ],
+      "excerpt": "  buildGarden(mainBatch, glassBatch, groundBatch, waterBatch);\n  buildConvenience(mainBatch, glassBatch, groundBatch);"
+    },
+    "world_draw": {
+      "lines": [
+        6962,
+        6963
+      ],
+      "excerpt": "  drawBatch(mainGPU, progMesh);\n  if (typeof drawBotsPass === 'function') drawBotsPass(VP, camCur.pos, W, H);"
+    },
+    "scene_boot": {
+      "lines": [
+        9433,
+        9433
+      ],
+      "excerpt": "    await stage(() => { buildAllSceneGeometry(); }, '正在烘焙环境光与雨幕光锥…');"
+    }
+  },
+  "legacy_modules": [
+    {
+      "old": "game/10_core.js",
+      "live_lines": [
+        288,
+        1004
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "2c69e45aaa3a5b61600780cf007ecfb189abf263ebe1312e4244d033b689341d",
+      "inline_sha256": "2c69e45aaa3a5b61600780cf007ecfb189abf263ebe1312e4244d033b689341d",
+      "matching_lines": 717,
+      "old_lines": 717,
+      "inline_lines": 717
+    },
+    {
+      "old": "game/11_geometry.js",
+      "live_lines": [
+        1012,
+        1764
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "802bf03b024aef4c904af02b4ca4f2c89d2dd7c25491cdf8e720f506f3074c28",
+      "inline_sha256": "802bf03b024aef4c904af02b4ca4f2c89d2dd7c25491cdf8e720f506f3074c28",
+      "matching_lines": 753,
+      "old_lines": 753,
+      "inline_lines": 753
+    },
+    {
+      "old": "game/12_shaders.js",
+      "live_lines": [
+        1772,
+        2599
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "7b71248b2d9fc004af0690ab84cd194834377fa59c34c226e13f491402203918",
+      "inline_sha256": "7b71248b2d9fc004af0690ab84cd194834377fa59c34c226e13f491402203918",
+      "matching_lines": 828,
+      "old_lines": 828,
+      "inline_lines": 828
+    },
+    {
+      "old": "game/13_props.js",
+      "live_lines": [
+        2607,
+        3844
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "50c2156192fa8f569ce46376ebc0b3bb299c6b6d8f84b53ec49dde311be1ea2f",
+      "inline_sha256": "50c2156192fa8f569ce46376ebc0b3bb299c6b6d8f84b53ec49dde311be1ea2f",
+      "matching_lines": 1238,
+      "old_lines": 1238,
+      "inline_lines": 1238
+    },
+    {
+      "old": "game/14_garden.js",
+      "live_lines": [
+        3852,
+        4373
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "ea782b4d23026f8611d909c4243a98498b916ce905ec57d6efaff698696770e6",
+      "inline_sha256": "ea782b4d23026f8611d909c4243a98498b916ce905ec57d6efaff698696770e6",
+      "matching_lines": 522,
+      "old_lines": 522,
+      "inline_lines": 522
+    },
+    {
+      "old": "game/15_convenience.js",
+      "live_lines": [
+        4381,
+        5127
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "5d870798e91c78d72e29a20705bdb7c43019087499e0fffd52f508af2c0fbd4b",
+      "inline_sha256": "5d870798e91c78d72e29a20705bdb7c43019087499e0fffd52f508af2c0fbd4b",
+      "matching_lines": 747,
+      "old_lines": 747,
+      "inline_lines": 747
+    },
+    {
+      "old": "game/16_shops.js",
+      "live_lines": [
+        5135,
+        5824
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "675498364021e20fb076d30d4487389249c2b69d33ac43015d0fc4bc89da65d0",
+      "inline_sha256": "675498364021e20fb076d30d4487389249c2b69d33ac43015d0fc4bc89da65d0",
+      "matching_lines": 690,
+      "old_lines": 690,
+      "inline_lines": 690
+    },
+    {
+      "old": "game/17_streetlife.js",
+      "live_lines": [
+        5832,
+        6569
+      ],
+      "equal": true,
+      "original_map_exact": true,
+      "old_sha256": "19e5b9e0c874737add5ec9ea59861024c8c022528acb532d226241fc64c25101",
+      "inline_sha256": "19e5b9e0c874737add5ec9ea59861024c8c022528acb532d226241fc64c25101",
+      "matching_lines": 738,
+      "old_lines": 738,
+      "inline_lines": 738
+    },
+    {
+      "old": "game/18_engine.js",
+      "live_lines": [
+        6576,
+        7206
+      ],
+      "equal": false,
+      "original_map_exact": false,
+      "old_sha256": "f0b60b884c84e33816a859ee0ce8dd2c8b2449391721ab891521bc8c5c7abe89",
+      "inline_sha256": "ea7f24f01a9671024ecf045f8401a5b8ff295b1595c979a872067f4e5cb2f2da",
+      "matching_lines": 630,
+      "old_lines": 631,
+      "inline_lines": 631
+    },
+    {
+      "old": "game/20_arena.js",
+      "live_lines": [
+        7211,
+        7580
+      ],
+      "equal": true,
+      "original_map_exact": false,
+      "old_sha256": "e10759829fdcfd09a071fc2d97afa0dad47f81b132fdf776ed82557381e769bf",
+      "inline_sha256": "e10759829fdcfd09a071fc2d97afa0dad47f81b132fdf776ed82557381e769bf",
+      "matching_lines": 370,
+      "old_lines": 370,
+      "inline_lines": 370
+    },
+    {
+      "old": "game/21_player.js",
+      "live_lines": [
+        7608,
+        7876
+      ],
+      "equal": false,
+      "original_map_exact": false,
+      "old_sha256": "36376ac863cfad075970d7628d6234c5eb897df376996f16478143269d0b9900",
+      "inline_sha256": "9714ff7643dcb02715ee4d7bcf3f622aa0d5d7c628d4cd88f299558f3fc93110",
+      "matching_lines": 253,
+      "old_lines": 266,
+      "inline_lines": 269
+    },
+    {
+      "old": "game/22_bots.js",
+      "live_lines": [
+        7880,
+        8393
+      ],
+      "equal": false,
+      "original_map_exact": false,
+      "old_sha256": "088d242fec5d80b4c16fceb7b20016c38cca7f8e1ffcadf814e1884fad8104a8",
+      "inline_sha256": "5006f88000aa34c0f57856f3ab1c264e4f7b6d119ee725ca0ec56933cb6082ed",
+      "matching_lines": 509,
+      "old_lines": 519,
+      "inline_lines": 514
+    },
+    {
+      "old": "game/23_rounds.js",
+      "live_lines": [
+        8397,
+        8920
+      ],
+      "equal": false,
+      "original_map_exact": false,
+      "old_sha256": "32cb16e48acc514dfdb5d38bf09bb15d44e5ef5b88c29587de2ddee749c325f0",
+      "inline_sha256": "0fc93b9983f14a74226bb4882cb83de8d74c3381cfcc38e37e907a1ff698745c",
+      "matching_lines": 516,
+      "old_lines": 524,
+      "inline_lines": 524
+    },
+    {
+      "old": "game/24_hud.js",
+      "live_lines": [
+        8924,
+        9197
+      ],
+      "equal": true,
+      "original_map_exact": false,
+      "old_sha256": "60ba8c3a95b42310ce48541688472a9613aad6ef3a74d321685fe89ea474eb46",
+      "inline_sha256": "60ba8c3a95b42310ce48541688472a9613aad6ef3a74d321685fe89ea474eb46",
+      "matching_lines": 274,
+      "old_lines": 274,
+      "inline_lines": 274
+    },
+    {
+      "old": "game/26_boot.js",
+      "live_lines": [
+        9201,
+        9456
+      ],
+      "equal": false,
+      "original_map_exact": false,
+      "old_sha256": "9de4493adb6a4696d619eb7d04e6152b83c11cd77ee9441617be4070d1c69e9c",
+      "inline_sha256": "59887935c169cfdbe7e440194718b2deff293e9d9ffd271a21e6bb3c3ffca42b",
+      "matching_lines": 240,
+      "old_lines": 252,
+      "inline_lines": 256
+    }
+  ],
+  "chromium_collision": {
+    "radius": 0.32,
+    "probes": {
+      "garden_east_wall": {
+        "x": -3.5,
+        "z": -13,
+        "blocked": true
+      },
+      "garden_moon_gate": {
+        "x": -3.5,
+        "z": -7.6,
+        "blocked": false
+      },
+      "garden_flank": {
+        "x": -3.5,
+        "z": -9.5,
+        "blocked": true
+      },
+      "store_north_wall": {
+        "x": 8,
+        "z": -6.74,
+        "blocked": true
+      },
+      "store_diagonal_wall": {
+        "x": 7.5,
+        "z": -0.2,
+        "blocked": true
+      },
+      "store_diagonal_door": {
+        "x": 6.6,
+        "z": -1.1,
+        "blocked": false
+      },
+      "store_inside": {
+        "x": 7.1,
+        "z": -1.6,
+        "blocked": false
+      },
+      "store_shelf": {
+        "x": 7,
+        "z": -4.4,
+        "blocked": true
+      }
+    }
+  }
+}

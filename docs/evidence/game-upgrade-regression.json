@@ -1,0 +1,144 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --report docs/evidence/game-upgrade-regression.json",
+  "checks": [
+    {
+      "id": "A1",
+      "name": "combat",
+      "status": "PASS",
+      "detail": {
+        "soloHits": 111,
+        "teamHits": 44,
+        "soloStarts": [
+          [
+            "W7C",
+            "W4",
+            "W12",
+            "W18",
+            "W13",
+            "W11"
+          ],
+          [
+            "W18B",
+            "W12",
+            "W2",
+            "W13",
+            "W7",
+            "W1"
+          ],
+          [
+            "W6",
+            "W13",
+            "W1",
+            "W12",
+            "W2",
+            "W7B"
+          ],
+          [
+            "W3",
+            "W17",
+            "W10",
+            "W13",
+            "W12",
+            "W14"
+          ]
+        ],
+        "teamSpawnPairs": 9
+      }
+    },
+    {
+      "id": "A2",
+      "name": "input",
+      "status": "PASS",
+      "detail": {
+        "lock": true,
+        "denial": true
+      }
+    },
+    {
+      "id": "A3",
+      "name": "weapon",
+      "status": "PASS",
+      "detail": {
+        "meshParts": [
+          "receiver",
+          "mag"
+        ],
+        "partialReload": true,
+        "audioRms": {
+          "rain": 0.009573989251542635,
+          "shot": 0.09521970952886763,
+          "reload": 0.036197959456951326,
+          "muted": 0
+        },
+        "feedback": [
+          "muzzle mesh",
+          "weapon kick matrix",
+          "kill marker"
+        ]
+      }
+    },
+    {
+      "id": "A4",
+      "name": "models",
+      "status": "PASS",
+      "detail": {
+        "actions": [
+          "run",
+          "jump",
+          "land",
+          "fire",
+          "hit",
+          "fall"
+        ]
+      }
+    },
+    {
+      "id": "A5",
+      "name": "results",
+      "status": "PASS",
+      "detail": {
+        "soloPoints": 50,
+        "soloTimeout": 1800,
+        "teamDraws": 9,
+        "teamWins": [
+          5,
+          0
+        ],
+        "teamRounds": 14
+      }
+    },
+    {
+      "id": "A6",
+      "name": "e2e",
+      "status": "PASS",
+      "detail": {
+        "sceneVertices": 409803,
+        "modes": [
+          "solo",
+          "team"
+        ],
+        "mapCollision": true
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-weapon-ready.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-weapon-shot.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-weapon-reload.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-teams.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-run.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-fire.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-jump.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-land.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-hit.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-fall.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-result.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-garden.png"
+  ],
+  "url": "http://127.0.0.1:62624/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": []
+}

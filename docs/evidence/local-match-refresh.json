@@ -1,0 +1,186 @@
+{
+  "baseline": {
+    "game.html": true,
+    "tools/verify_cdp.mjs": true
+  },
+  "checks": [
+    {
+      "command": "node tools/verify_cdp.mjs --suite combat",
+      "result": "PASS",
+      "evidence": "docs/evidence/local-match-combat.json",
+      "detail": {
+        "soloHits": 111,
+        "teamHits": 44,
+        "soloStarts": [
+          [
+            "W7C",
+            "W4",
+            "W12",
+            "W18",
+            "W13",
+            "W11"
+          ],
+          [
+            "W18B",
+            "W12",
+            "W2",
+            "W13",
+            "W7",
+            "W1"
+          ],
+          [
+            "W6",
+            "W13",
+            "W1",
+            "W12",
+            "W2",
+            "W7B"
+          ],
+          [
+            "W3",
+            "W17",
+            "W10",
+            "W13",
+            "W12",
+            "W14"
+          ]
+        ],
+        "teamSpawnPairs": 9
+      }
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite weapon",
+      "result": "PASS",
+      "evidence": "docs/evidence/local-match-weapon.json",
+      "detail": {
+        "meshParts": [
+          "receiver",
+          "mag"
+        ],
+        "partialReload": true,
+        "audioRms": {
+          "rain": 0.013663912394880434,
+          "shot": 0.0937038374365514,
+          "reload": 0.037797302841405034,
+          "muted": 0
+        },
+        "feedback": [
+          "muzzle mesh",
+          "weapon kick matrix",
+          "kill marker"
+        ]
+      },
+      "prior": "首次未进入换弹；同命令复跑通过，继续检查稳定性"
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite input",
+      "result": "PASS",
+      "evidence": "docs/evidence/local-match-input.json"
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite models",
+      "result": "PASS",
+      "evidence": "docs/evidence/local-match-models.json"
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite results",
+      "result": "PASS",
+      "evidence": "docs/evidence/local-match-results.json"
+    },
+    {
+      "command": "node tools/verify_cdp.mjs",
+      "result": "FAIL",
+      "evidence": "docs/evidence/local-match-all.json",
+      "checks": {
+        "A1": "PASS",
+        "A2": "FAIL",
+        "A3": "PASS",
+        "A4": "PASS",
+        "A5": "PASS",
+        "A6": "PASS"
+      },
+      "detail": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: 90\n    at Object.input (file:///Users/zhenglong/Downloads/html-cs/tools/verify_cdp.mjs:204:12)\n    at async file:///Users/zhenglong/Downloads/html-cs/tools/verify_cdp.mjs:386:20"
+    }
+  ],
+  "unverified": [
+    "实机听感与主观射击手感"
+  ],
+  "finalVerification": [
+    {
+      "command": "node tools/verify_cdp.mjs --suite combat",
+      "evidence": "docs/evidence/local-match-combat.json",
+      "checks": {
+        "A1": "PASS"
+      }
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite input",
+      "evidence": "docs/evidence/local-match-input.json",
+      "checks": {
+        "A2": "PASS"
+      }
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite weapon",
+      "evidence": "docs/evidence/local-match-weapon.json",
+      "checks": {
+        "A3": "PASS"
+      },
+      "detail": {
+        "meshParts": [
+          "receiver",
+          "mag"
+        ],
+        "partialReload": true,
+        "audioRms": {
+          "rain": 0.0027973168951991793,
+          "shot": 0.07383613665795183,
+          "reload": 0.03599662804848768,
+          "muted": 0
+        },
+        "feedback": [
+          "muzzle mesh",
+          "weapon kick matrix",
+          "kill marker"
+        ]
+      }
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite models",
+      "evidence": "docs/evidence/local-match-models.json",
+      "checks": {
+        "A4": "PASS"
+      }
+    },
+    {
+      "command": "node tools/verify_cdp.mjs --suite results",
+      "evidence": "docs/evidence/local-match-results.json",
+      "checks": {
+        "A5": "PASS"
+      }
+    },
+    {
+      "command": "node tools/verify_cdp.mjs",
+      "evidence": "docs/evidence/local-match-all.json",
+      "checks": {
+        "A1": "PASS",
+        "A2": "PASS",
+        "A3": "PASS",
+        "A4": "PASS",
+        "A5": "PASS",
+        "A6": "PASS"
+      },
+      "browserErrors": []
+    }
+  ],
+  "sourceSha256": {
+    "game.html": "3a67688287edace4203ffd6fc13307b93ed7896ad72ef70e4e68568baa7d449e",
+    "tools/verify_cdp.mjs": "096d7bfa0f2ef6fef233c986fe74935077945bdd8685edca4b2f6e7d5ec7c108"
+  },
+  "changes": {
+    "spawn": "个人开局换点，复活避开近期出生点并优先安全点；团队固定出生阵位，在双方初始交叉视线之间使用现有地图遮挡。",
+    "audio": "内嵌 Web Audio 合成环境雨声、近远枪声、换弹、空仓、受击和命中提示，提供静音。",
+    "feedback": "第一人称后坐与复位、枪口闪光、曳光与撞击、区分命中/爆头/击倒。",
+    "verification": "每个分组重新加载真实宿主；等待原生指针锁释放事件及音频输出稳定，验证不依赖上组浏览器状态。"
+  }
+}

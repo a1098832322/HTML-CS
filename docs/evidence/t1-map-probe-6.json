@@ -1,0 +1,50 @@
+{
+  "ready": true,
+  "info": {
+    "ready": true,
+    "verts": {
+      "main": 409803,
+      "glass": 124,
+      "ground": 4661,
+      "water": 96,
+      "fx": 952
+    },
+    "lightsTotal": 46,
+    "lightsUsed": 36,
+    "atlasSize": 4096,
+    "atlasCount": 52,
+    "glError": 0,
+    "cam": {
+      "pos": [
+        -60.85,
+        25.52,
+        35.14
+      ],
+      "target": [
+        -3.52,
+        -1.79,
+        -0.68
+      ],
+      "fovDeg": 35
+    },
+    "initError": null
+  },
+  "surface": {
+    "ready": "boolean",
+    "setView": "function",
+    "setCam": "function",
+    "setPost": "function",
+    "setRain": "function",
+    "setAutoLoop": "function",
+    "setAutoOrbit": "function",
+    "renderAt": "function",
+    "hideLoader": "function",
+    "info": "function"
+  },
+  "consoleErrors": [],
+  "requestCount": 1,
+  "requests": [
+    "file:///D:/workspace/html-cs/%E9%9B%A8%E5%A4%9C%E5%90%AC%E9%9B%A8%E5%9B%AD.html"
+  ]
+}
+screenshots written to D:\workspace\html-cs\docs\evidence

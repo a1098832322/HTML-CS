@@ -1,0 +1,32 @@
+[
+ {
+  "file": "docs\\evidence\\anchor-garden-gate.png",
+  "width": 1280,
+  "height": 720,
+  "sampled": 131658,
+  "meanLuminance": 95.36,
+  "stdDevLuminance": 48.96,
+  "nearBlackRatio": 0,
+  "distinctColorsSampled": 3820
+ },
+ {
+  "file": "docs\\evidence\\anchor-pond-bridge.png",
+  "width": 1280,
+  "height": 720,
+  "sampled": 131658,
+  "meanLuminance": 76.32,
+  "stdDevLuminance": 53.41,
+  "nearBlackRatio": 0,
+  "distinctColorsSampled": 4854
+ },
+ {
+  "file": "docs\\evidence\\anchor-street-convenience.png",
+  "width": 1280,
+  "height": 720,
+  "sampled": 131658,
+  "meanLuminance": 126.46,
+  "stdDevLuminance": 54.75,
+  "nearBlackRatio": 0,
+  "distinctColorsSampled": 5000
+ }
+]

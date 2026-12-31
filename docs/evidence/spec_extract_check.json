@@ -1,0 +1,50 @@
+{
+  "check": "spec-extract",
+  "capturedAtLocal": "2026-12-27T10:06:08.794Z",
+  "spec": {
+    "file": "雨夜听雨园-CS-游戏规格.md",
+    "lines": 1133,
+    "bytes": 130451,
+    "sha256": "df88502523cb039796ac29e756e095caa9c82bd0267196c496b369c5cdac8a34"
+  },
+  "extract": {
+    "file": "雨夜听雨园-CS-规格正文-验收摘录.md",
+    "lines": 464,
+    "chars": 33292,
+    "sha256": "51fcc8fef3277a0ca5012829f2329f7af9663096af20ac9706a829f5279fce22"
+  },
+  "checks": [
+    {
+      "id": "E1-摘录正文与主规格逐字一致",
+      "pass": true,
+      "detail": "摘录正文 31756 字符 / 主规格重新切片 31756 字符 / 相等=true"
+    },
+    {
+      "id": "E2-切片齐备且出处行号未漂移",
+      "pass": true,
+      "detail": "16 个切片标签全部命中"
+    },
+    {
+      "id": "E3-A01…A11判据齐备且含依赖接口列",
+      "pass": true,
+      "detail": "11 条全部为「编号|Given|When|Then|依赖接口」表格行"
+    },
+    {
+      "id": "E4-A1判据锚点齐全",
+      "pass": true,
+      "detail": "50 个锚点全部命中"
+    },
+    {
+      "id": "E5-摘录未过期(声明sha=当前主规格sha)",
+      "pass": true,
+      "detail": "声明=df88502523cb… 当前=df88502523cb… 相等=true"
+    },
+    {
+      "id": "E6-摘录头含核对点→章节映射表",
+      "pass": true,
+      "detail": "映射行=22"
+    }
+  ],
+  "failures": 0,
+  "summary": "PASS"
+}

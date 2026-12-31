@@ -1,0 +1,113 @@
+{
+  "spec": "雨夜听雨园-CS-游戏规格.md",
+  "specLines": 1133,
+  "checks": [
+    {
+      "id": "C1-调用接口有定义",
+      "pass": true,
+      "detail": "§7.4 引用的调用均能在 §5.11 找到定义: blocked, debug, getState, input.fire, input.key, input.look, lineBlocked, reset, setBotFrozen, setPlayerHp, snapshot, step, teleport, teleportBot, toView"
+    },
+    {
+      "id": "C2-stats字段有定义",
+      "pass": true,
+      "detail": "OK: botHits, botShots, headshots, hits, kills, reloads, shots"
+    },
+    {
+      "id": "C3-player字段有定义",
+      "pass": true,
+      "detail": "OK: hp, pitch, spreadDeg, x, y, yaw, z"
+    },
+    {
+      "id": "C4-arena方法有定义",
+      "pass": true,
+      "detail": "OK: blocked, debug, lineBlocked"
+    },
+    {
+      "id": "C5-__game成员有定义",
+      "pass": true,
+      "detail": "OK: manual, ready, stats"
+    },
+    {
+      "id": "C6-返修接口齐备",
+      "pass": true,
+      "detail": "OK: teleportBot, setPlayerHp, setBotFrozen, snapshot, lineBlocked"
+    },
+    {
+      "id": "C7-A09判等口径为snapshot",
+      "pass": true,
+      "detail": "snapshot=true, getState整体=false"
+    },
+    {
+      "id": "C8-reset语义写死",
+      "pass": true,
+      "detail": "OK: roundsPlayed+=1 / stats清零 / log只追加"
+    },
+    {
+      "id": "C9-对账表覆盖",
+      "pass": true,
+      "detail": "OK: 15 个调用均在 §7.5 出现"
+    },
+    {
+      "id": "C10-验收项齐备且含依赖接口列",
+      "pass": true,
+      "detail": "缺失=无; 列数不足=无; 行数=11"
+    },
+    {
+      "id": "C11-摘要阈值与§7.4同值",
+      "pass": true,
+      "detail": "旧阈值残留=无; R7含45s且无20s=true; A-06含450/45.0/45.1/5<=elapsedEnd=true; §2.4的A-06为45s=true; 其他时间阈值漂移=无"
+    },
+    {
+      "id": "C12-stats计数器口径表覆盖§7.4引用",
+      "pass": true,
+      "detail": "口径表存在=true; 表内计数器=11(shots,hits,headshots,kills,damageDealt,damageTaken,botShots,botHits,reloads,frames,simSeconds); §7.4 引用但表内缺=无; botHits口径含「命中玩家」=true"
+    },
+    {
+      "id": "C13-DOM断言确定性（step同步HUD）",
+      "pass": true,
+      "detail": "§5.11.5 含 step 返回前 syncHudDom=true; §7.4 引用 DOM id=#btn-start,#hud,#hud-hp,#screen-result,#btn-again; §5.10 未定义的=无"
+    },
+    {
+      "id": "C14-A07用幂等aimAt不叠加look",
+      "pass": true,
+      "detail": "A-07 含 aimAt=true(1 次); A-07 含原始 input.look=false; §7.4 表头定义 aimAt=true; 表头写明幂等=true"
+    },
+    {
+      "id": "C15-A08覆盖R/Enter/#btn-again真入口",
+      "pass": true,
+      "detail": "A-08 缺=无; §7.4 表头定义 pressKey/clickEl/F=true"
+    },
+    {
+      "id": "C16-输入等价与按钮click条款写死",
+      "pass": true,
+      "detail": "§5.11.2 input.*与真实键鼠同一处理函数=true; 监听挂 window/document=true; 按钮响应 click 条款=true; §5.10 显隐用 display/hidden/visibility=true"
+    },
+    {
+      "id": "C17-单位一致（yaw度/pitch弧度）",
+      "pass": true,
+      "detail": "§5.11.2 写死 yaw度/pitch弧度=true; §5.11.4 复述=true; aimAt 用 180/Math.PI 换算=true; aimAt 按弧度增量写 pitch=true"
+    },
+    {
+      "id": "C18-A08阵亡解冻且重开隔离",
+      "pass": true,
+      "detail": "规格锚点齐全（静态检查）"
+    },
+    {
+      "id": "C19-日志仅限本回合",
+      "pass": true,
+      "detail": "规格锚点齐全（静态检查）"
+    },
+    {
+      "id": "C20-换弹事件触发和精确总量",
+      "pass": true,
+      "detail": "规格锚点齐全（静态检查）"
+    },
+    {
+      "id": "C21-命中测试独立单发",
+      "pass": true,
+      "detail": "规格锚点齐全（静态检查）"
+    }
+  ],
+  "failures": 0,
+  "summary": "PASS"
+}

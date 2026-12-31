@@ -1,0 +1,415 @@
+{
+  "check": "A3-run-doc",
+  "generatedAt": "2026-12-27T11:16:22.125Z",
+  "doc": "docs/雨夜听雨园-CS-运行说明.md",
+  "entry": "雨夜听雨园-CS.html",
+  "passed": 53,
+  "failed": 0,
+  "failedIds": [],
+  "checks": [
+    {
+      "id": "入口页面存在",
+      "ok": true,
+      "detail": "雨夜听雨园-CS.html"
+    },
+    {
+      "id": "入口引用的脚本全部存在",
+      "ok": true,
+      "detail": {
+        "scripts": 15,
+        "missingScripts": []
+      }
+    },
+    {
+      "id": "原始蓝本存在且未被改写",
+      "ok": true,
+      "detail": "b8e1856c2a4059a88936c9d9dbf2f8f471396e8c2227ae6168f5154ee5c02cd3"
+    },
+    {
+      "id": "运行说明文件存在",
+      "ok": true,
+      "detail": "docs/雨夜听雨园-CS-运行说明.md"
+    },
+    {
+      "id": "写明 HTTP 启动命令",
+      "ok": true,
+      "detail": "python3 -m http.server 8765 --directory ."
+    },
+    {
+      "id": "写明入口地址",
+      "ok": true,
+      "detail": "http://127.0.0.1:8765/雨夜听雨园-CS.html"
+    },
+    {
+      "id": "写明移动键位",
+      "ok": true,
+      "detail": "`W` `A` `S` `D`"
+    },
+    {
+      "id": "写明鼠标瞄准",
+      "ok": true,
+      "detail": "转动视角"
+    },
+    {
+      "id": "写明开火方式",
+      "ok": true,
+      "detail": "鼠标左键"
+    },
+    {
+      "id": "写明重开键 R",
+      "ok": true,
+      "detail": "重开本局"
+    },
+    {
+      "id": "写明结算界面 Enter 重开",
+      "ok": true,
+      "detail": "在结算界面重开"
+    },
+    {
+      "id": "写明胜负判定",
+      "ok": true,
+      "detail": "回合胜利 · 园区清空"
+    },
+    {
+      "id": "写明验收命令",
+      "ok": true,
+      "detail": "node tools/verify_cdp.mjs"
+    },
+    {
+      "id": "文档列出的 HUD/面板 id 全部存在于页面",
+      "ok": true,
+      "detail": {
+        "listed": 16,
+        "missingIds": []
+      }
+    },
+    {
+      "id": "按钮文字与入口按钮一致",
+      "ok": true,
+      "detail": {
+        "docButtons": [
+          "开始对战",
+          "继续对战",
+          "进入拍照模式",
+          "再来一局 (R / Enter)",
+          "回到主菜单",
+          "重开本局",
+          "再来一局"
+        ],
+        "boundButtons": [
+          "btn-start",
+          "btn-view",
+          "btn-resume",
+          "btn-restart",
+          "btn-to-menu",
+          "btn-again",
+          "btn-menu-result"
+        ]
+      }
+    },
+    {
+      "id": "源码参数与文档一致：玩家弹匣 30",
+      "ok": true,
+      "detail": {
+        "source": 30,
+        "doc": 30
+      }
+    },
+    {
+      "id": "源码参数与文档一致：玩家备弹 120",
+      "ok": true,
+      "detail": {
+        "source": 120,
+        "doc": 120
+      }
+    },
+    {
+      "id": "源码参数与文档一致：射速 600 RPM",
+      "ok": true,
+      "detail": {
+        "source": 600,
+        "doc": 600
+      }
+    },
+    {
+      "id": "源码参数与文档一致：玩家躯干伤害 22",
+      "ok": true,
+      "detail": {
+        "source": 22,
+        "doc": 22
+      }
+    },
+    {
+      "id": "源码参数与文档一致：玩家爆头伤害 34",
+      "ok": true,
+      "detail": {
+        "source": 34,
+        "doc": 34
+      }
+    },
+    {
+      "id": "源码参数与文档一致：衰减起点 14m",
+      "ok": true,
+      "detail": {
+        "source": 14,
+        "doc": 14
+      }
+    },
+    {
+      "id": "源码参数与文档一致：衰减终点 28m",
+      "ok": true,
+      "detail": {
+        "source": 28,
+        "doc": 28
+      }
+    },
+    {
+      "id": "源码参数与文档一致：衰减下限 70%",
+      "ok": true,
+      "detail": {
+        "source": 0.7,
+        "doc": 0.7
+      }
+    },
+    {
+      "id": "源码参数与文档一致：换弹 1.8s",
+      "ok": true,
+      "detail": {
+        "source": 1.8,
+        "doc": 1.8
+      }
+    },
+    {
+      "id": "源码参数与文档一致：基础散布 1.2°",
+      "ok": true,
+      "detail": {
+        "source": 1.2,
+        "doc": 1.2
+      }
+    },
+    {
+      "id": "源码参数与文档一致：蹲下散布 0.8°",
+      "ok": true,
+      "detail": {
+        "source": 0.8,
+        "doc": 0.8
+      }
+    },
+    {
+      "id": "源码参数与文档一致：蹲下散布再乘 0.7",
+      "ok": true,
+      "detail": {
+        "source": 0.7,
+        "doc": 0.7
+      }
+    },
+    {
+      "id": "源码参数与文档一致：行走 4.0 m/s",
+      "ok": true,
+      "detail": {
+        "source": 4,
+        "doc": 4
+      }
+    },
+    {
+      "id": "源码参数与文档一致：冲刺 6.0 m/s",
+      "ok": true,
+      "detail": {
+        "source": 6,
+        "doc": 6
+      }
+    },
+    {
+      "id": "源码参数与文档一致：蹲下速度系数 0.55",
+      "ok": true,
+      "detail": {
+        "source": 0.55,
+        "doc": 0.55
+      }
+    },
+    {
+      "id": "源码参数与文档一致：视点 1.62m",
+      "ok": true,
+      "detail": {
+        "source": 1.62,
+        "doc": 1.62
+      }
+    },
+    {
+      "id": "源码参数与文档一致：蹲下视点 1.05m",
+      "ok": true,
+      "detail": {
+        "source": 1.05,
+        "doc": 1.05
+      }
+    },
+    {
+      "id": "源码参数与文档一致：玩家初始生命 100",
+      "ok": true,
+      "detail": {
+        "source": 100,
+        "doc": 100
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 生命 60",
+      "ok": true,
+      "detail": {
+        "source": 60,
+        "doc": 60
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 躯干伤害 11",
+      "ok": true,
+      "detail": {
+        "source": 11,
+        "doc": 11
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 爆头伤害 16",
+      "ok": true,
+      "detail": {
+        "source": 16,
+        "doc": 16
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 反应 0.35s",
+      "ok": true,
+      "detail": {
+        "source": 0.35,
+        "doc": 0.35
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 反应 0.65s",
+      "ok": true,
+      "detail": {
+        "source": 0.65,
+        "doc": 0.65
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 3 连发",
+      "ok": true,
+      "detail": {
+        "source": 3,
+        "doc": 3
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 连发间隔 0.12s",
+      "ok": true,
+      "detail": {
+        "source": 0.12,
+        "doc": 0.12
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 冷却 1.05s",
+      "ok": true,
+      "detail": {
+        "source": 1.05,
+        "doc": 1.05
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 冷却 1.55s",
+      "ok": true,
+      "detail": {
+        "source": 1.55,
+        "doc": 1.55
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 开局保护 1.2s",
+      "ok": true,
+      "detail": {
+        "source": 1.2,
+        "doc": 1.2
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 视锥 120°",
+      "ok": true,
+      "detail": {
+        "source": 120,
+        "doc": 120
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 视距 28m",
+      "ok": true,
+      "detail": {
+        "source": 28,
+        "doc": 28
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 听觉·枪声 22m",
+      "ok": true,
+      "detail": {
+        "source": 22,
+        "doc": 22
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 听觉·冲刺 8m",
+      "ok": true,
+      "detail": {
+        "source": 8,
+        "doc": 8
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 听觉·落地 6m",
+      "ok": true,
+      "detail": {
+        "source": 6,
+        "doc": 6
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 巡逻 2.2 m/s",
+      "ok": true,
+      "detail": {
+        "source": 2.2,
+        "doc": 2.2
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 追击 3.2 m/s",
+      "ok": true,
+      "detail": {
+        "source": 3.2,
+        "doc": 3.2
+      }
+    },
+    {
+      "id": "源码参数与文档一致：BOT 横移 2.0 m/s",
+      "ok": true,
+      "detail": {
+        "source": 2,
+        "doc": 2
+      }
+    },
+    {
+      "id": "源码参数与文档一致：回合时长 120s",
+      "ok": true,
+      "detail": {
+        "source": 120,
+        "doc": 120
+      }
+    },
+    {
+      "id": "源码参数与文档一致：开局 BOT 数量 4",
+      "ok": true,
+      "detail": {
+        "source": 4,
+        "doc": 4
+      }
+    }
+  ]
+}

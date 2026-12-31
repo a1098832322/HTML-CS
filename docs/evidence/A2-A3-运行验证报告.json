@@ -1,0 +1,6 @@
+{
+  "fatal": "Error: evaluate 失败: TypeError: Cannot read properties of null (reading 'width')\n    at <anonymous>:5:47\n    at <anonymous>:11:6\n    at evaluate (file:///Users/zhenglong/Downloads/html-cs/tools/verify_cdp.mjs:113:13)\n    at async main (file:///Users/zhenglong/Downloads/html-cs/tools/verify_cdp.mjs:154:16)",
+  "steps": [],
+  "consoleErrors": [],
+  "pageErrors": []
+}

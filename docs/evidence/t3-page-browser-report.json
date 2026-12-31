@@ -1,0 +1,339 @@
+{
+  "task": "req-1a3b3af374c94c8a-T3 / A3 浏览器验收",
+  "startedAt": "2026-12-26T15:06:34.127Z",
+  "env": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "playwright": "1.52.0",
+    "playwrightModule": "D:\\workspace\\html-cs\\.scratch\\pw\\node_modules\\playwright",
+    "chromium": "C:\\Users\\10988\\AppData\\Local\\ms-playwright\\chromium-1169\\chrome-win\\chrome.exe",
+    "baseUrl": "http://127.0.0.1:58873/"
+  },
+  "mapFile": "雨夜听雨园.html",
+  "steps": [
+    {
+      "name": "页面以 ES module 导入 src/game.mjs，window.__game.api 与模块实例同一引用",
+      "ok": true,
+      "detail": {
+        "sameInstance": true,
+        "moduleScripts": 1
+      }
+    },
+    {
+      "name": "未选边时页面无对局状态",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "原地图以只读 iframe 挂载（src 指向原素材文件）",
+      "ok": true,
+      "detail": {
+        "src": "雨夜听雨园.html"
+      }
+    },
+    {
+      "name": "iframe 已加载原地图页面",
+      "ok": true,
+      "detail": {
+        "frames": [
+          "http://127.0.0.1:58873/index.html",
+          "http://127.0.0.1:58873/%E9%9B%A8%E5%A4%9C%E5%90%AC%E9%9B%A8%E5%9B%AD.html"
+        ]
+      }
+    },
+    {
+      "name": "原地图运行时初始化完成（iframe 内 window.__app.ready === true）",
+      "ok": true,
+      "detail": {
+        "ready": true,
+        "verts": {
+          "main": 409803,
+          "glass": 124,
+          "ground": 4661,
+          "water": 96,
+          "fx": 952
+        },
+        "lightsTotal": 46,
+        "lightsUsed": 36,
+        "atlasSize": 4096,
+        "atlasCount": 52,
+        "glError": 0,
+        "cam": {
+          "pos": [
+            -60.85,
+            25.52,
+            35.14
+          ],
+          "target": [
+            -3.52,
+            -1.79,
+            -0.68
+          ],
+          "fovDeg": 35
+        }
+      }
+    },
+    {
+      "name": "选择警：玩家阵营=警",
+      "ok": true,
+      "detail": {
+        "playerRole": "police"
+      }
+    },
+    {
+      "name": "选择警：BOT 位于敌方（匪）",
+      "ok": true,
+      "detail": {
+        "botRole": "criminal"
+      }
+    },
+    {
+      "name": "选择警：DOM 同步（玩家=警 / BOT 标记为敌方）",
+      "ok": true,
+      "detail": {
+        "playerName": "玩家（警）",
+        "botName": "BOT（匪）",
+        "botTag": "BOT / 敌方",
+        "botClass": "actor criminal"
+      }
+    },
+    {
+      "name": "选择警：选择按钮状态与局数/命中数渲染正确",
+      "ok": true,
+      "detail": {
+        "pressed": "true",
+        "hitsText": "0",
+        "roundText": "1"
+      }
+    },
+    {
+      "name": "选择警：战术面板上双方标记均可见且位于棋盘内（玩家=警 / BOT=匪）",
+      "ok": true,
+      "detail": {
+        "board": {
+          "w": 505,
+          "h": 505
+        },
+        "player": {
+          "className": "dot police",
+          "visible": true,
+          "insideBoard": true,
+          "center": {
+            "x": 252,
+            "y": 399
+          }
+        },
+        "bot": {
+          "className": "dot criminal",
+          "visible": true,
+          "insideBoard": true,
+          "center": {
+            "x": 320,
+            "y": 289
+          }
+        }
+      }
+    },
+    {
+      "name": "推进回合：BOT 位置发生可观察变化",
+      "ok": true,
+      "detail": {
+        "from": {
+          "x": 5.5,
+          "z": 3
+        },
+        "to": {
+          "x": 4.177,
+          "z": 5.121
+        }
+      }
+    },
+    {
+      "name": "推进回合：日志增长且页面日志条目与状态一致",
+      "ok": true,
+      "detail": {
+        "before": 0,
+        "after": 1,
+        "domItems": 1
+      }
+    },
+    {
+      "name": "推进回合：回合数递增并渲染到页面",
+      "ok": true,
+      "detail": {
+        "turn": 2,
+        "turnText": "2（上限 12）"
+      }
+    },
+    {
+      "name": "推进回合：战术面板上 BOT 标记发生可见位移且仍在棋盘内",
+      "ok": true,
+      "detail": {
+        "before": {
+          "x": 320,
+          "y": 289
+        },
+        "after": {
+          "x": 304,
+          "y": 315
+        }
+      }
+    },
+    {
+      "name": "抽象命中：命中数递增",
+      "ok": true,
+      "detail": {
+        "hits": 1,
+        "hitsText": "1"
+      }
+    },
+    {
+      "name": "抽象命中：BOT HP 下降",
+      "ok": true,
+      "detail": {
+        "before": 3,
+        "after": 2,
+        "hpText": "●●○ 2/3"
+      }
+    },
+    {
+      "name": "对局进入结束状态并显示胜者横幅",
+      "ok": true,
+      "detail": {
+        "phase": "round-over",
+        "winner": "police",
+        "banner": "胜者：警，可重开一局"
+      }
+    },
+    {
+      "name": "结束后推进/命中按钮禁用、重开可用",
+      "ok": true,
+      "detail": {
+        "advanceDisabled": true,
+        "hitDisabled": true,
+        "restartDisabled": false
+      }
+    },
+    {
+      "name": "重开：阶段回到进行中、回合/命中/日志复位",
+      "ok": true,
+      "detail": {
+        "phase": "playing",
+        "turn": 1,
+        "hits": 0,
+        "logCount": 0,
+        "domLogItems": 0
+      }
+    },
+    {
+      "name": "重开：胜者清空、横幅清空",
+      "ok": true,
+      "detail": {
+        "winner": null,
+        "banner": ""
+      }
+    },
+    {
+      "name": "重开：双方 HP 与站位与全新一局一致（无旧状态残留）",
+      "ok": true,
+      "detail": {
+        "restarted": {
+          "hp": {
+            "player": {
+              "role": "police",
+              "hp": 3,
+              "position": {
+                "x": 0,
+                "z": 12
+              }
+            },
+            "bot": {
+              "role": "criminal",
+              "hp": 3,
+              "position": {
+                "x": 5.5,
+                "z": 3
+              }
+            }
+          }
+        },
+        "freshHp": {
+          "player": 3,
+          "bot": 3
+        }
+      }
+    },
+    {
+      "name": "重开：局数递增（第 2 局）",
+      "ok": true,
+      "detail": {
+        "round": 2
+      }
+    },
+    {
+      "name": "重开：战术面板站位复位（玩家/BOT 标记回到初始像素位置，双方均在棋盘内）",
+      "ok": true,
+      "detail": {
+        "initialPlayer": {
+          "x": 252,
+          "y": 399
+        },
+        "afterRestartPlayer": {
+          "x": 252,
+          "y": 399
+        },
+        "initialBot": {
+          "x": 320,
+          "y": 289
+        },
+        "afterRestartBot": {
+          "x": 320,
+          "y": 289
+        }
+      }
+    },
+    {
+      "name": "换边选择匪：玩家=匪、BOT=警",
+      "ok": true,
+      "detail": {
+        "playerRole": "criminal",
+        "botRole": "police"
+      }
+    },
+    {
+      "name": "换边选择匪：DOM 与按钮状态同步",
+      "ok": true,
+      "detail": {
+        "playerName": "玩家（匪）",
+        "dotPlayerClass": "dot criminal",
+        "dotBotClass": "dot police"
+      }
+    },
+    {
+      "name": "换边后推进与命中依然生效（新一局独立运行）",
+      "ok": true,
+      "detail": {
+        "turn": 2,
+        "hits": 1,
+        "logCount": 2
+      }
+    },
+    {
+      "name": "页面无未捕获异常",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "页面无非渲染类 console error",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "failures": [],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "finishedAt": "2026-12-26T15:07:35.969Z",
+  "passCount": 28,
+  "failCount": 0,
+  "ok": true
+}

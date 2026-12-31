@@ -1,0 +1,56 @@
+{
+  "check": "spec-sync",
+  "capturedAtLocal": "2026-12-27T10:06:33.054Z",
+  "spec": "雨夜听雨园-CS-游戏规格.md",
+  "specLines": 1133,
+  "tldrChars": 6686,
+  "checks": [
+    {
+      "id": "S1-规格标题版本与最新修订一致",
+      "pass": true,
+      "detail": "title=# 雨夜听雨园 · 网页版 CS 单机对战 交付规格（v1.6） latestRev=v1.6"
+    },
+    {
+      "id": "S2-§0速览存在且非空壳",
+      "pass": true,
+      "detail": "tldrChars=6686"
+    },
+    {
+      "id": "S3-§0与正文数值一致",
+      "pass": true,
+      "detail": "11 项全部双处命中"
+    },
+    {
+      "id": "S4-规格键位口径唯一(R重开/无换弹键)",
+      "pass": true,
+      "detail": "重开=`R`，换弹无按键，Enter 仅结算面板同动作"
+    },
+    {
+      "id": "S5-证据报告无废弃旧值",
+      "pass": true,
+      "detail": "无旧值残留"
+    },
+    {
+      "id": "S6-证据报告覆盖核对点",
+      "pass": true,
+      "detail": "核对点齐备"
+    },
+    {
+      "id": "S7-证据报告含浏览器原始输出",
+      "pass": true,
+      "detail": "含 blueprint_check / shot_stats / arena_precheck / spec_consistency_check 原始输出"
+    },
+    {
+      "id": "S8-证据JSON有效且新鲜",
+      "pass": true,
+      "detail": "blueprint.ready=true(6287ms, 文件 0.6h 前写入); shot.colors=7451; arena.failures=0; consistency=PASS"
+    },
+    {
+      "id": "S9-蓝本只读未改",
+      "pass": true,
+      "detail": "sha256=b8e1856c2a40…c02cd3, lines=7215, bytes=363385"
+    }
+  ],
+  "failures": 0,
+  "summary": "PASS"
+}

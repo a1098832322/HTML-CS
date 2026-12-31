@@ -1,0 +1,565 @@
+{
+  "map": "雨夜听雨园.html",
+  "bytes": 363385,
+  "lines": 7216,
+  "sha256": "b8e1856c2a4059a88936c9d9dbf2f8f471396e8c2227ae6168f5154ee5c02cd3",
+  "resourceScan": {
+    "externalUrls": 0,
+    "scriptSrc": [],
+    "linkHref": [],
+    "imgTag": [],
+    "mediaTag": [],
+    "iframeTag": [],
+    "esImport": [],
+    "dynamicImport": 0,
+    "fetchCall": [],
+    "xhrCall": [],
+    "resourceHints": [],
+    "cssUrl": [],
+    "assetExt": [],
+    "texImageFile": []
+  },
+  "windowExports": [
+    {
+      "line": 184,
+      "text": "window.__errors = [];"
+    },
+    {
+      "line": 187,
+      "text": "window.__errors.push(msg);"
+    },
+    {
+      "line": 7132,
+      "text": "window.__app = {"
+    },
+    {
+      "line": 7178,
+      "text": "window.__initError = String(err && err.stack || err);"
+    },
+    {
+      "line": 7202,
+      "text": "window.__app.ready = true;"
+    },
+    {
+      "line": 7207,
+      "text": "// error already recorded in window.__initError"
+    }
+  ],
+  "anchorTraces": {
+    "buildGroundAndCurbs": [
+      {
+        "line": 5789,
+        "text": "function buildGroundAndCurbs(b, gb, gGround) {"
+      }
+    ],
+    "buildGarden": [
+      {
+        "line": 3966,
+        "text": "function buildGarden(b, gb, gGround, wBatch) {"
+      }
+    ],
+    "gardenGy": [
+      {
+        "line": 3967,
+        "text": "const gy = 0.22; // garden ground elevation"
+      }
+    ],
+    "gardenWaterY": [
+      {
+        "line": 3968,
+        "text": "const waterY = 0.06;"
+      }
+    ],
+    "pondCtrl": [
+      {
+        "line": 3972,
+        "text": "const pondCtrl = ["
+      }
+    ],
+    "convenienceSection": [
+      {
+        "line": 504,
+        "text": "// ---- 1. Convenience store main sign (lit lightbox) ----"
+      },
+      {
+        "line": 531,
+        "text": "ctx.fillText('GOOD NEIGHBOR · 24 HOURS CONVENIENCE STORE', 285, h - 32);"
+      },
+      {
+        "line": 2140,
+        "text": "// convenience store interior glossy porcelain tile 60x60"
+      },
+      {
+        "line": 4269,
+        "text": "// 06a CONVENIENCE STORE (好邻里 24h) — full interior & signage"
+      },
+      {
+        "line": 4959,
+        "text": "// UPPER STORIES above convenience store (2F & 3F) + Rooftop 永安里 neon landmark"
+      }
+    ],
+    "convenienceFootprint": [
+      {
+        "line": 4271,
+        "text": "//   A(5.5,-6.8) B(12.5,-6.8) C(12.5,0) D(7.7,0) E(5.5,-2.2)"
+      },
+      {
+        "line": 4331,
+        "text": "const poly = [[5.5, -6.8], [12.5, -6.8], [12.5, 0], [7.7, 0], [5.5, -2.2]];"
+      }
+    ],
+    "convenienceFloor": [
+      {
+        "line": 4334,
+        "text": "addFlatPoly(gGround, poly, yF, { mode: 3 });"
+      },
+      {
+        "line": 5141,
+        "text": "addFlatPoly(gGround, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], yF, { mode: 9 });"
+      },
+      {
+        "line": 5245,
+        "text": "addFlatPoly(gGround, [[x0,z0],[x1,z0],[x1,0],[x0,0]], yF, { mode: 9 });"
+      },
+      {
+        "line": 5356,
+        "text": "addFlatPoly(gGround, [[xFront,z0],[10.5,z0],[10.5,z1],[xFront,z1]], yF, { mode: 9 });"
+      },
+      {
+        "line": 5511,
+        "text": "addFlatPoly(gGround, [[xFront,z0],[10.5,z0],[10.5,z1],[xFront,z1]], yF, { mode: 9 });"
+      },
+      {
+        "line": 5613,
+        "text": "addFlatPoly(gGround, [[xFront,z0],[11.0,z0],[11.0,z1],[xFront,z1]], yF, { mode: 9 });"
+      }
+    ],
+    "moonGate": [
+      {
+        "line": 2890,
+        "text": "function moonGateWall(b, cx, z, width, H, r, y0 = 0.2, holeOffset = 0) {"
+      },
+      {
+        "line": 4173,
+        "text": "// Rotate moonGateWall (built along local X) by 90deg around Y to align with Z"
+      },
+      {
+        "line": 4175,
+        "text": "moonGateWall(b, 0, 0, 6.4, gy + 2.65, 1.12, gy);"
+      },
+      {
+        "line": 4192,
+        "text": "moonGateWall(b, -8.45, -17.6, 9.9, gy + 2.85, 0.98, gy, 3.85);"
+      },
+      {
+        "line": 7020,
+        "text": "'whiteWall', 'leakWindow', 'moonGateWall', 'redMaple', 'pineTree', 'bambooClump', 'weepingWillow',"
+      }
+    ],
+    "wallSection": [],
+    "archBridge": [
+      {
+        "line": 3449,
+        "text": "function archBridge(b, cx, zSouth, zNorth, width, groundY, waterY) {"
+      },
+      {
+        "line": 4073,
+        "text": "archBridge(b, -7.5, -3.35, -9.15, 2.35, gy, waterY);"
+      },
+      {
+        "line": 7023,
+        "text": "'buildCorridorSeg', 'archBridge', 'car', 'vendingMachine',"
+      }
+    ],
+    "presetViews": [
+      {
+        "line": 6483,
+        "text": "const PRESETS = ["
+      },
+      {
+        "line": 6511,
+        "text": "i = clamp(i | 0, 0, PRESETS.length - 1);"
+      },
+      {
+        "line": 6513,
+        "text": "const p = PRESETS[i];"
+      }
+    ],
+    "groundQuadDef": [
+      {
+        "line": 3797,
+        "text": "function groundQuad(gb, x0, z0, x1, z1, y, zone) {"
+      }
+    ],
+    "groundQuadCalls": [
+      {
+        "line": 3985,
+        "text": "groundQuad(gGround, x, z, Math.min(x+cell, -3.5), Math.min(z+cell, -0.5), gy, 4);"
+      },
+      {
+        "line": 5791,
+        "text": "groundQuad(gGround, -20.5, 1.5, -2.0, 7.5, 0.0, 0);"
+      },
+      {
+        "line": 5792,
+        "text": "groundQuad(gGround, -2.0, 1.5, 4.0, 7.5, 0.0, 8);"
+      },
+      {
+        "line": 5793,
+        "text": "groundQuad(gGround, 4.0, 1.5, 20.5, 7.5, 0.0, 0);"
+      },
+      {
+        "line": 5794,
+        "text": "groundQuad(gGround, -2.0, -20.5, 4.0, 1.5, 0.0, 0);"
+      },
+      {
+        "line": 5797,
+        "text": "groundQuad(gGround, -20.5, -0.5, -3.5, 1.5, 0.12, 1);"
+      },
+      {
+        "line": 5798,
+        "text": "groundQuad(gGround, -3.5, -20.5, -2.0, 1.5, 0.12, 1);"
+      },
+      {
+        "line": 5799,
+        "text": "groundQuad(gGround, 4.0, -20.5, 5.5, 1.5, 0.12, 1);"
+      },
+      {
+        "line": 5800,
+        "text": "groundQuad(gGround, 5.5, -0.5, 20.5, 1.5, 0.12, 1);"
+      },
+      {
+        "line": 5801,
+        "text": "groundQuad(gGround, -20.5, 7.5, 20.5, 9.5, 0.12, 1);"
+      },
+      {
+        "line": 5804,
+        "text": "groundQuad(gGround, -20.5, 9.5, 20.5, 20.5, 0.12, 5);"
+      },
+      {
+        "line": 5805,
+        "text": "groundQuad(gGround, 5.5, -20.5, 20.5, -0.5, 0.11, 1);"
+      }
+    ],
+    "appExport": [
+      {
+        "line": 7132,
+        "text": "window.__app = {"
+      }
+    ],
+    "initError": [
+      {
+        "line": 7178,
+        "text": "window.__initError = String(err && err.stack || err);"
+      },
+      {
+        "line": 7207,
+        "text": "// error already recorded in window.__initError"
+      }
+    ],
+    "setCamDef": [
+      {
+        "line": 7135,
+        "text": "setCam(px, py, pz, tx, ty, tz, fovDeg, dofStrength, focusRange) {"
+      }
+    ],
+    "setViewDef": [
+      {
+        "line": 6510,
+        "text": "function setView(i, instant = false) {"
+      },
+      {
+        "line": 6985,
+        "text": "el.addEventListener('click', () => setView(Number(el.dataset.view)));"
+      },
+      {
+        "line": 7005,
+        "text": "if (e.key === '1') setView(0);"
+      },
+      {
+        "line": 7006,
+        "text": "else if (e.key === '2') setView(1);"
+      },
+      {
+        "line": 7007,
+        "text": "else if (e.key === '3') setView(2);"
+      }
+    ],
+    "webgl2Ctx": [
+      {
+        "line": 341,
+        "text": "const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: true, stencil: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });"
+      }
+    ]
+  },
+  "adapter": {
+    "version": "1.0.0",
+    "regions": 18,
+    "regionKinds": {
+      "road": 4,
+      "pavement": 6,
+      "plaza": 1,
+      "garden-tile": 1,
+      "interior-floor": 6
+    },
+    "bounds": {
+      "x0": -20.5,
+      "x1": 20.5,
+      "z0": -20.5,
+      "z1": 20.5
+    },
+    "garden": {
+      "rect": {
+        "x0": -20.5,
+        "z0": -20.5,
+        "x1": -3.5,
+        "z1": -0.5
+      },
+      "y": 0.22,
+      "waterY": 0.06,
+      "cell": 0.5,
+      "pondClearance": 0.42,
+      "pondPoints": 96,
+      "pondCtrl": [
+        [
+          -14.3,
+          -5.4
+        ],
+        [
+          -13.8,
+          -4.25
+        ],
+        [
+          -11.2,
+          -3.8
+        ],
+        [
+          -8.8,
+          -3.82
+        ],
+        [
+          -6.2,
+          -3.82
+        ],
+        [
+          -5,
+          -4.6
+        ],
+        [
+          -4.95,
+          -6.7
+        ],
+        [
+          -5.65,
+          -8.15
+        ],
+        [
+          -8.8,
+          -8.62
+        ],
+        [
+          -11.4,
+          -8.55
+        ],
+        [
+          -14,
+          -7.9
+        ],
+        [
+          -14.65,
+          -6.5
+        ]
+      ]
+    },
+    "limitations": [
+      "仅依据原地图的\"地面铺装登记\"（groundQuad / addFlatPoly）建模可活动面，未读取任何碰撞体或墙体几何。",
+      "未建模墙体、栏杆、月亮门与建筑立面碰撞，因此园林内部与街道在几何登记层面都被视为可站立；实际连通性需由后续碰撞/寻路环节处理。",
+      "未建模园林拱桥桥面（archBridge 位于水面上方），桥轴线上的点在水体判定下被拒绝，需由后续任务补充桥面可活动区。",
+      "未建模水岸石块、石灯、摊位等地面道具占用，落到这些坐标上会被判为可活动。",
+      "多个高度面重叠时取最高面（例如室内地面 y=0.13 覆盖 NE 底板 y=0.11），该规则来自源码\"室内地板抬高\"的写法，未做额外校验。"
+    ],
+    "anchors": [
+      {
+        "id": "street-convenience",
+        "x": 5.5,
+        "z": 3,
+        "expect": "walkable",
+        "sourceRef": "docs/map-integration.md §4.1（便利店 footprint 起点 A(5.5,-6.8)）+ 雨夜听雨园.html L5793 主路 groundQuad(4.0,1.5,20.5,7.5,0.0,0)"
+      },
+      {
+        "id": "convenience-interior",
+        "x": 9.5,
+        "z": -3.8,
+        "expect": "walkable",
+        "sourceRef": "雨夜听雨园.html L4331 便利店 footprint poly + L4334 addFlatPoly(gGround, poly, yF=0.13, {mode:3})"
+      },
+      {
+        "id": "northeast-slab",
+        "x": 20,
+        "z": -6,
+        "expect": "walkable",
+        "sourceRef": "雨夜听雨园.html L5805 groundQuad(5.5,-20.5,20.5,-0.5,0.11,1)（该点不在任何店铺室内多边形内）"
+      },
+      {
+        "id": "noodle-shop-floor",
+        "x": 14.5,
+        "z": -2.8,
+        "expect": "walkable",
+        "sourceRef": "雨夜听雨园.html L5139 x0=12.5,x1=16.5,z0=-5.6,z1=0 + L5141 addFlatPoly(gGround, …, yF=0.13, {mode:9})"
+      },
+      {
+        "id": "garden-ground",
+        "x": -12,
+        "z": -13,
+        "expect": "walkable",
+        "sourceRef": "docs/map-integration.md §3（园林 gy=0.22）+ 雨夜听雨园.html L3967 gy、L3981—L3986 0.5 网格、L3972—L3975 pondCtrl"
+      },
+      {
+        "id": "pond-water",
+        "x": -9.9,
+        "z": -6,
+        "expect": "blocked",
+        "sourceRef": "雨夜听雨园.html L3972—L3975 pondCtrl 顶点均值（水面 waterY=0.06 见 L3968；水面不是可活动面）"
+      },
+      {
+        "id": "south-plaza",
+        "x": 0,
+        "z": 12,
+        "expect": "walkable",
+        "sourceRef": "雨夜听雨园.html L5804 groundQuad(-20.5,9.5,20.5,20.5,0.12,5)"
+      },
+      {
+        "id": "out-of-bounds-south",
+        "x": 0,
+        "z": 30,
+        "expect": "blocked",
+        "sourceRef": "地面登记表的最大 z 为 20.5（L5804），该点超出全部已登记地面"
+      }
+    ],
+    "verifyAnchors": {
+      "ok": true,
+      "results": [
+        {
+          "id": "street-convenience",
+          "ok": true,
+          "sample": {
+            "x": 5.5,
+            "z": 3,
+            "walkable": true,
+            "y": 0,
+            "regionId": "ground-3-road",
+            "regionKind": "road",
+            "zoneName": "road",
+            "zone": 0,
+            "reason": null
+          }
+        },
+        {
+          "id": "convenience-interior",
+          "ok": true,
+          "sample": {
+            "x": 9.5,
+            "z": -3.8,
+            "walkable": true,
+            "y": 0.13,
+            "regionId": "interior-buildConvenience-1",
+            "regionKind": "interior-floor",
+            "zoneName": "glossy-tile",
+            "zone": 3,
+            "reason": null
+          }
+        },
+        {
+          "id": "northeast-slab",
+          "ok": true,
+          "sample": {
+            "x": 20,
+            "z": -6,
+            "walkable": true,
+            "y": 0.11,
+            "regionId": "ground-11-sidewalk",
+            "regionKind": "pavement",
+            "zoneName": "sidewalk",
+            "zone": 1,
+            "reason": null
+          }
+        },
+        {
+          "id": "noodle-shop-floor",
+          "ok": true,
+          "sample": {
+            "x": 14.5,
+            "z": -2.8,
+            "walkable": true,
+            "y": 0.13,
+            "regionId": "interior-buildNoodleShop-2",
+            "regionKind": "interior-floor",
+            "zoneName": "shop-floor",
+            "zone": 9,
+            "reason": null
+          }
+        },
+        {
+          "id": "garden-ground",
+          "ok": true,
+          "sample": {
+            "x": -12,
+            "z": -13,
+            "walkable": true,
+            "y": 0.22,
+            "regionId": "garden-tiles",
+            "regionKind": "garden-tile",
+            "zoneName": "garden-tile",
+            "zone": 4,
+            "reason": null
+          }
+        },
+        {
+          "id": "pond-water",
+          "ok": true,
+          "sample": {
+            "x": -9.9,
+            "z": -6,
+            "walkable": false,
+            "y": null,
+            "regionId": null,
+            "regionKind": null,
+            "zoneName": null,
+            "zone": null,
+            "reason": "water"
+          }
+        },
+        {
+          "id": "south-plaza",
+          "ok": true,
+          "sample": {
+            "x": 0,
+            "z": 12,
+            "walkable": true,
+            "y": 0.12,
+            "regionId": "ground-10-plaza",
+            "regionKind": "plaza",
+            "zoneName": "plaza",
+            "zone": 5,
+            "reason": null
+          }
+        },
+        {
+          "id": "out-of-bounds-south",
+          "ok": true,
+          "sample": {
+            "x": 0,
+            "z": 30,
+            "walkable": false,
+            "y": null,
+            "regionId": null,
+            "regionKind": null,
+            "zoneName": null,
+            "zone": null,
+            "reason": "out-of-bounds"
+          }
+        }
+      ]
+    }
+  }
+}

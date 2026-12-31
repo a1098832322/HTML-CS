@@ -1,0 +1,96 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --report /tmp/t3-run/verify-all.json",
+  "checks": [
+    {
+      "id": "A1",
+      "name": "combat",
+      "status": "PASS",
+      "detail": {
+        "soloHits": 135,
+        "teamHits": 85
+      }
+    },
+    {
+      "id": "A2",
+      "name": "input",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: 90\n    at Object.input (file:///Users/zhenglong/Downloads/html-cs/tools/verify_cdp.mjs:179:12)\n    at async file:///Users/zhenglong/Downloads/html-cs/tools/verify_cdp.mjs:325:20"
+    },
+    {
+      "id": "A3",
+      "name": "weapon",
+      "status": "PASS",
+      "detail": {
+        "meshParts": [
+          "receiver",
+          "mag"
+        ],
+        "partialReload": true
+      }
+    },
+    {
+      "id": "A4",
+      "name": "models",
+      "status": "PASS",
+      "detail": {
+        "actions": [
+          "run",
+          "jump",
+          "land",
+          "fire",
+          "hit",
+          "fall"
+        ]
+      }
+    },
+    {
+      "id": "A5",
+      "name": "results",
+      "status": "PASS",
+      "detail": {
+        "soloPoints": 50,
+        "soloTimeout": 1800,
+        "teamDraws": 9,
+        "teamWins": [
+          5,
+          0
+        ],
+        "teamRounds": 14
+      }
+    },
+    {
+      "id": "A6",
+      "name": "e2e",
+      "status": "PASS",
+      "detail": {
+        "sceneVertices": 409803,
+        "modes": [
+          "solo",
+          "team"
+        ],
+        "mapCollision": true
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [
+    "/tmp/t3-run/local-match-weapon-ready.png",
+    "/tmp/t3-run/local-match-weapon-reload.png",
+    "/tmp/t3-run/local-match-teams.png",
+    "/tmp/t3-run/local-match-pose-run.png",
+    "/tmp/t3-run/local-match-pose-fire.png",
+    "/tmp/t3-run/local-match-pose-jump.png",
+    "/tmp/t3-run/local-match-pose-land.png",
+    "/tmp/t3-run/local-match-pose-hit.png",
+    "/tmp/t3-run/local-match-fall.png",
+    "/tmp/t3-run/local-match-result.png",
+    "/tmp/t3-run/local-match-garden.png"
+  ],
+  "url": "http://127.0.0.1:60256/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": [
+    "A2"
+  ]
+}

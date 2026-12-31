@@ -1,0 +1,62 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --suite combat",
+  "checks": [
+    {
+      "id": "A1",
+      "name": "combat",
+      "status": "PASS",
+      "detail": {
+        "soloHits": 111,
+        "teamHits": 44,
+        "soloStarts": [
+          [
+            "W7C",
+            "W4",
+            "W12",
+            "W18",
+            "W13",
+            "W11"
+          ],
+          [
+            "W18B",
+            "W12",
+            "W2",
+            "W13",
+            "W7",
+            "W1"
+          ],
+          [
+            "W6",
+            "W13",
+            "W1",
+            "W12",
+            "W2",
+            "W7B"
+          ],
+          [
+            "W3",
+            "W17",
+            "W10",
+            "W13",
+            "W12",
+            "W14"
+          ]
+        ],
+        "teamSpawnPairs": 9
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [],
+  "url": "http://127.0.0.1:62000/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": [
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ]
+}

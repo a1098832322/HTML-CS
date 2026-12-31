@@ -1,0 +1,37 @@
+{
+  "check": "shot-stats",
+  "capturedAtLocal": "2026-12-27T09:27:43.344Z",
+  "file": "/Users/zhenglong/Downloads/html-cs/docs/evidence/听雨园-页面实拍.jpg",
+  "naturalWidth": 2880,
+  "naturalHeight": 1416,
+  "meanLum": 74.21,
+  "stdLum": 53.4,
+  "pctBrightOver190": 3.58,
+  "pctDarkUnder12": 0.23,
+  "pctSaturated": 37.22,
+  "pctRedDominant": 17.58,
+  "pctBlueDominant": 12.86,
+  "uniqueQuantizedColors": 7451,
+  "lumHistogram8": [
+    30.7,
+    21.4,
+    16.9,
+    14.5,
+    8.4,
+    4.7,
+    2.4,
+    0.9
+  ],
+  "gridMeanLum3x3": [
+    21.8,
+    53.9,
+    62,
+    64,
+    120.4,
+    117.1,
+    65.3,
+    80.2,
+    83.2
+  ],
+  "gridSpread": 98.6
+}

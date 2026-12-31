@@ -1,0 +1,45 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --suite weapon",
+  "checks": [
+    {
+      "id": "A3",
+      "name": "weapon",
+      "status": "PASS",
+      "detail": {
+        "meshParts": [
+          "receiver",
+          "mag"
+        ],
+        "partialReload": true,
+        "audioRms": {
+          "rain": 0.0027973168951991793,
+          "shot": 0.07383613665795183,
+          "reload": 0.03599662804848768,
+          "muted": 0
+        },
+        "feedback": [
+          "muzzle mesh",
+          "weapon kick matrix",
+          "kill marker"
+        ]
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-weapon-ready.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-weapon-shot.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-weapon-reload.png"
+  ],
+  "url": "http://127.0.0.1:62077/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A6"
+  ]
+}

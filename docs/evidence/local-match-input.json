@@ -1,0 +1,27 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --suite input",
+  "checks": [
+    {
+      "id": "A2",
+      "name": "input",
+      "status": "PASS",
+      "detail": {
+        "lock": true,
+        "denial": true
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [],
+  "url": "http://127.0.0.1:49647/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": [
+    "A1",
+    "A3",
+    "A4",
+    "A5",
+    "A6"
+  ]
+}

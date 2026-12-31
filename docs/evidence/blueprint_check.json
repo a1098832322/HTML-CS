@@ -1,0 +1,29 @@
+{
+  "check": "blueprint-runtime",
+  "target": "雨夜听雨园.html (file://, 无服务器)",
+  "headlessFlags": "--headless=new --disable-gpu --enable-unsafe-swiftshader --window-size=1440,900",
+  "ready": true,
+  "readyAfterMsIncludeBrowserLaunch": 6287,
+  "errors": "[]",
+  "initError": "",
+  "title": "听雨园 · 雨夜街角微缩景观",
+  "headChildCount": 0,
+  "bodyFirstTextNode": "\"// ==== 00_head.html ====\\n\\n\\n\\n\"",
+  "elementAtTopLeft": "CANVAS#gl",
+  "canvas": {
+    "w": 2520,
+    "h": 1239,
+    "cssW": 1440,
+    "cssH": 708
+  },
+  "dpr": 2,
+  "loaderDisplay": "none",
+  "uiIds": 9,
+  "appInfo": "{\"ready\":true,\"verts\":{\"main\":409803,\"glass\":124,\"ground\":4661,\"water\":96,\"fx\":952},\"lightsTotal\":46,\"lightsUsed\":36,\"atlasSize\":4096,\"atlasCount\":52,\"glError\":0,\"cam\":{\"pos\":[-60.85,25.52,35.14],\"target\":[-3.52,-1.79,-0.68],\"fovDeg\":35}}",
+  "atlasCount": 52,
+  "atlasNames": "cv_sign_main,cv_sign_vert,neon_mian,neon_tea,neon_jiu,neon_24,neon_cha,neon_yeshi,neon_shaokao,roof_永,roof_安,roof_里,neon_open,neon_flower,plaque_garden,plaque_ting,plaque_noodle,plaque_tea,plaque_fruit,curtain_noodle,flag_jiu,flag_cha,menu_board,poster_oden,poster_coffee,poster_park,win_0,win_1,win_2,win_3,win_4,lantern_plain,lantern_fu,vend_blue_top,vend_red_top,light_fruit,light_skewer,sign_green_cross,road_yongan,road_tingyu,doormat,car_license,plaque_name,menu_wood,menu_bbq,sign_paidang,sign_kiosk,stone_name,table_glow,door_push,sign_2f,ad_boba",
+  "glError": 0,
+  "hasGameIdentifiers": "player:false,bot:false,shoot:false,bullet:false,hp:false,health:false,weapon:false",
+  "appApiKeys": "ready,setView,setCam,setPost,setRain,setAutoLoop,setAutoOrbit,renderAt,hideLoader,info",
+  "world": "{\"NEAR\":0.15,\"FAR\":240,\"ATLAS_SIZE\":4096,\"REFL_Y\":0}"
+}

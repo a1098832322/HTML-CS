@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>雨夜听雨园 · 单人 BOT 对局</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --police: #4f8cff;
+    --criminal: #ff6b5e;
+    --bg: #0d1117;
+    --panel: #161b22;
+    --line: #2b3440;
+    --text: #e6edf3;
+    --muted: #93a1b1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.6 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 { margin: 0; font-size: 16px; font-weight: 600; }
+  header .hint { color: var(--muted); font-size: 12px; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+    gap: 14px;
+    padding: 14px 18px 22px;
+    align-items: start;
+  }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+  .stage {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #05070a;
+    min-height: 460px;
+  }
+  /* 原地图素材（雨夜听雨园.html）通过同源 iframe 只读挂载，不复制、不改写其源码 */
+  #map-frame { display: block; width: 100%; height: 620px; border: 0; }
+  /* 场景内标记层：玩家 / BOT 的世界坐标经原图相机投影后叠加在原图渲染画面之上 */
+  #scene-overlay { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .marker {
+    position: absolute;
+    /* 不使用 left/top 过渡：站位变化必须立即反映到渲染结果 */
+    transform: translate(-50%, -50%);
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid #05070a;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .18), 0 2px 8px rgba(0, 0, 0, .55);
+  }
+  .marker[hidden] { display: none; }
+  .marker.player { background: var(--police); color: #05070a; }
+  .marker.player.is-criminal { background: var(--criminal); }
+  .marker.bot { background: var(--criminal); color: #05070a; }
+  .marker.bot.is-police { background: var(--police); }
+  .map-note {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(5, 7, 10, .72);
+    color: var(--muted);
+    font-size: 12px;
+    pointer-events: none;
+  }
+  .side { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    padding: 12px 14px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+  .role-picker { display: flex; gap: 10px; }
+  .role-btn {
+    flex: 1;
+    padding: 12px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #1b2230;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .role-btn[data-role="police"] { border-color: var(--police); }
+  .role-btn[data-role="criminal"] { border-color: var(--criminal); }
+  .role-btn[aria-pressed="true"] { background: #26324a; box-shadow: 0 0 0 2px currentColor inset; }
+  .role-btn[data-role="police"][aria-pressed="true"] { color: var(--police); }
+  .role-btn[data-role="criminal"][aria-pressed="true"] { color: var(--criminal); }
+  .role-btn:disabled { opacity: .45; cursor: not-allowed; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .actions button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #1b2230;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .actions button:disabled { opacity: .45; cursor: not-allowed; }
+  .status { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .actor { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  .actor .name { font-weight: 600; }
+  .actor .tag { font-size: 12px; color: var(--muted); }
+  .actor.police .name { color: var(--police); }
+  .actor.criminal .name { color: var(--criminal); }
+  .hp { letter-spacing: 2px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 18px; color: var(--muted); font-size: 12px; }
+  .meta strong { color: var(--text); font-weight: 600; }
+  .board {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background:
+      linear-gradient(0deg, rgba(79,140,255,.06), rgba(79,140,255,.06)),
+      repeating-linear-gradient(0deg, #11161f 0 1px, transparent 1px 10%),
+      repeating-linear-gradient(90deg, #11161f 0 1px, transparent 1px 10%);
+  }
+  .dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    border: 2px solid #05070a;
+    /* 不使用 left/top 过渡：站位变化必须立即反映到渲染结果，
+       否则无帧调度环境（如 headless）下会读到旧位置，重开后也可能看到残留站位 */
+  }
+  .dot.police { background: var(--police); }
+  .dot.criminal { background: var(--criminal); }
+  .dot span {
+    position: absolute;
+    left: 16px;
+    top: -3px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  #log { margin: 0; padding-left: 18px; max-height: 190px; overflow: auto; font-size: 12px; color: var(--muted); }
+  #log li.yours { color: #9fd0ff; }
+  #log li.bot { color: #ffb3aa; }
+  #log li.system { color: #d6b76a; }
+  .banner {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: #1b2230;
+    font-weight: 600;
+  }
+  .banner:empty { display: none; }
+  #scene-status { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>雨夜听雨园 · 单人 BOT 对局</h1>
+  <span class="hint">选择警或匪 → 在原地图场景内移动并与 BOT 交战 → 重开不残留旧状态（原地图素材只读挂载）</span>
+</header>
+
+<main>
+  <section class="stage" aria-label="原地图场景">
+    <!-- 原地图素材：雨夜听雨园.html（只读，不修改、不复制） -->
+    <iframe id="map-frame" src="雨夜听雨园.html" title="雨夜听雨园原地图场景"></iframe>
+    <!-- 玩家与 BOT 的标记按世界坐标经原图相机投影后叠加在原图渲染画面之上 -->
+    <div id="scene-overlay" aria-hidden="true">
+      <div class="marker player" id="marker-player" hidden><span>玩家</span></div>
+      <div class="marker bot" id="marker-bot" hidden><span>BOT</span></div>
+    </div>
+    <div class="map-note" id="scene-note">原地图场景（同源 iframe，只读）</div>
+  </section>
+
+  <section class="side">
+    <div class="card">
+      <h2>选择阵营</h2>
+      <div class="role-picker">
+        <button class="role-btn" type="button" data-role="police" aria-pressed="false">选择警</button>
+        <button class="role-btn" type="button" data-role="criminal" aria-pressed="false">选择匪</button>
+      </div>
+      <div id="scene-status" style="margin-top:8px">场景加载中…</div>
+    </div>
+
+    <div class="card">
+      <h2>对局状态</h2>
+      <div class="status">
+        <div class="actor police" id="actor-player">
+          <div class="name">玩家</div>
+          <div class="tag">未选择阵营</div>
+          <div class="hp">—</div>
+        </div>
+        <div class="actor criminal" id="actor-bot">
+          <div class="name">BOT</div>
+          <div class="tag">敌方</div>
+          <div class="hp">—</div>
+        </div>
+      </div>
+      <div class="meta" style="margin-top:10px">
+        <span>第 <strong id="meta-round">-</strong> 局</span>
+        <span>回合 <strong id="meta-turn">-</strong></span>
+        <span>阶段 <strong id="meta-phase">未开始</strong></span>
+        <span>命中次数 <strong id="meta-hits">0</strong></span>
+      </div>
+      <div class="banner" id="banner" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2>场景内移动（W / S 前后，A / D 转向）</h2>
+      <div class="actions">
+        <button id="btn-forward" type="button" disabled>前进 W</button>
+        <button id="btn-back" type="button" disabled>后退 S</button>
+        <button id="btn-turn-left" type="button" disabled>左转 A</button>
+        <button id="btn-turn-right" type="button" disabled>右转 D</button>
+      </div>
+      <div class="meta" style="margin-top:8px">
+        <span>玩家坐标 <strong id="meta-player-pos">-</strong></span>
+        <span>朝向 <strong id="meta-yaw">-</strong></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>操作</h2>
+      <div class="actions">
+        <button id="btn-advance" type="button" disabled>推进回合（BOT 行动）</button>
+        <button id="btn-hit" type="button" disabled>抽象命中（玩家攻击）</button>
+        <button id="btn-restart" type="button" disabled>重开一局</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>小地图（辅助，场地坐标 [-20.5, 20.5]）</h2>
+      <div class="board" id="board">
+        <div class="dot police" id="dot-player"><span>玩家</span></div>
+        <div class="dot criminal" id="dot-bot"><span>BOT</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>行动日志</h2>
+      <ol id="log"></ol>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  // 正式页面与自动化测试共用同一套逻辑实现：src/game.mjs
+  import {
+    ROLE,
+    ROLE_LABEL,
+    PHASE,
+    DEFAULT_ARENA,
+    createGame,
+    advanceTurn,
+    applyHit,
+    movePlayer,
+    restartGame,
+    snapshot,
+  } from './src/game.mjs';
+  // 可活动区域判定复用 T2 的地图适配器（纯计算，浏览器可直接 import）
+  import { createMapAdapterFromHtml } from './src/map-adapter.mjs';
+
+  const els = {
+    frame: document.getElementById('map-frame'),
+    overlay: document.getElementById('scene-overlay'),
+    markerPlayer: document.getElementById('marker-player'),
+    markerBot: document.getElementById('marker-bot'),
+    sceneNote: document.getElementById('scene-note'),
+    sceneStatus: document.getElementById('scene-status'),
+    roleBtns: Array.from(document.querySelectorAll('.role-btn')),
+    player: document.getElementById('actor-player'),
+    bot: document.getElementById('actor-bot'),
+    round: document.getElementById('meta-round'),
+    turn: document.getElementById('meta-turn'),
+    phase: document.getElementById('meta-phase'),
+    hits: document.getElementById('meta-hits'),
+    playerPos: document.getElementById('meta-player-pos'),
+    yaw: document.getElementById('meta-yaw'),
+    banner: document.getElementById('banner'),
+    forward: document.getElementById('btn-forward'),
+    back: document.getElementById('btn-back'),
+    turnLeft: document.getElementById('btn-turn-left'),
+    turnRight: document.getElementById('btn-turn-right'),
+    advance: document.getElementById('btn-advance'),
+    hit: document.getElementById('btn-hit'),
+    restart: document.getElementById('btn-restart'),
+    board: document.getElementById('board'),
+    dotPlayer: document.getElementById('dot-player'),
+    dotBot: document.getElementById('dot-bot'),
+    log: document.getElementById('log'),
+  };
+
+  /** 当前对局状态；null 表示尚未选边 */
+  let state = null;
+
+  // -------------------------------------------------------------------------
+  // 原地图场景接入：只读挂载原图，由宿主驱动相机与角色定位
+  // -------------------------------------------------------------------------
+
+  /** 原图场景的调试接口（window.__app），未就绪时为 null */
+  let mapApp = null;
+  /** 原图可活动区域适配器（src/map-adapter.mjs），加载失败时为 null */
+  let adapter = null;
+  let adapterError = null;
+  let mapReady = false;
+  let mapError = '';
+
+  /** 玩家朝向（弧度）：forward = (sin yaw, 0, cos yaw) */
+  let yaw = 0;
+
+  /** 第三人称跟随相机参数（世界单位，与原图一致） */
+  const CAM = Object.freeze({ back: 6.5, height: 3.6, fovDeg: 60, lookAhead: 1.5, lookHeight: 1.2, near: 0.15, far: 240 });
+  /** 玩家单步移动距离（世界单位） */
+  const MOVE_STEP = 1.0;
+  /** 转向步长（弧度） */
+  const TURN_STEP = Math.PI / 12;
+
+  /** 最近一次写入原图相机的参数（用于把世界坐标投影到场景画面） */
+  let camState = null;
+
+  function frameWindow() {
+    try { return els.frame.contentWindow; } catch { return null; }
+  }
+
+  function setSceneStatus(text) {
+    els.sceneStatus.textContent = text;
+  }
+
+  // 与原图 renderFrame() 完全一致的透视 / lookAt 公式（雨夜听雨园.html L255—L285、L6792—L6793）
+  const M4 = {
+    mul(a, b) {
+      const o = new Float32Array(16);
+      for (let c = 0; c < 4; c++) {
+        for (let r = 0; r < 4; r++) {
+          o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+        }
+      }
+      return o;
+    },
+    perspective(fovy, aspect, near, far) {
+      const f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+      const o = new Float32Array(16);
+      o[0] = f / aspect; o[5] = f; o[10] = (far + near) * nf; o[11] = -1; o[14] = 2 * far * near * nf;
+      return o;
+    },
+    lookAt(eye, center, up) {
+      let zx = eye[0] - center[0], zy = eye[1] - center[1], zz = eye[2] - center[2];
+      let zl = Math.hypot(zx, zy, zz) || 1; zx /= zl; zy /= zl; zz /= zl;
+      let xx = up[1] * zz - up[2] * zy, xy = up[2] * zx - up[0] * zz, xz = up[0] * zy - up[1] * zx;
+      let xl = Math.hypot(xx, xy, xz) || 1; xx /= xl; xy /= xl; xz /= xl;
+      const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+      const o = new Float32Array(16);
+      o[0] = xx; o[1] = yx; o[2] = zx; o[3] = 0;
+      o[4] = xy; o[5] = yy; o[6] = zy; o[7] = 0;
+      o[8] = xz; o[9] = yz; o[10] = zz; o[11] = 0;
+      o[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+      o[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+      o[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]); o[15] = 1;
+      return o;
+    },
+  };
+
+  /** 世界坐标 → 场景画面像素坐标；在相机后方时返回 null */
+  function projectToScreen(point) {
+    if (!camState) return null;
+    const W = els.frame.clientWidth || 1;
+    const H = els.frame.clientHeight || 1;
+    const P = M4.perspective(camState.fov, W / H, CAM.near, CAM.far);
+    const V = M4.lookAt(camState.eye, camState.target, [0, 1, 0]);
+    const VP = M4.mul(P, V);
+    const [x, y, z] = point;
+    const cx = VP[0] * x + VP[4] * y + VP[8] * z + VP[12];
+    const cy = VP[1] * x + VP[5] * y + VP[9] * z + VP[13];
+    const cw = VP[3] * x + VP[7] * y + VP[11] * z + VP[15];
+    if (!(cw > 1e-4)) return null;
+    const ndcX = cx / cw, ndcY = cy / cw;
+    return { x: (ndcX * 0.5 + 0.5) * W, y: (1 - (ndcY * 0.5 + 0.5)) * H, ndcX, ndcY };
+  }
+
+  /** 取某世界坐标的地面高度；适配器不可用时回退 0（原图道路 y=0） */
+  function groundYAt(x, z) {
+    if (!adapter) return 0;
+    try {
+      const s = adapter.sample(x, z);
+      return s.walkable ? s.y : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  /** 把玩家跟随相机写入原图场景（原图只读，仅调用其公开的 setCam） */
+  function applySceneCamera() {
+    if (!mapApp || !state) return;
+    const p = state.actors.player.position;
+    const gy = groundYAt(p.x, p.z);
+    const fx = Math.sin(yaw), fz = Math.cos(yaw);
+    const eye = [p.x - fx * CAM.back, gy + CAM.height, p.z - fz * CAM.back];
+    const target = [p.x + fx * CAM.lookAhead, gy + CAM.lookHeight, p.z + fz * CAM.lookAhead];
+    try {
+      mapApp.setCam(eye[0], eye[1], eye[2], target[0], target[1], target[2], CAM.fovDeg);
+    } catch (err) {
+      mapError = String(err && err.message || err);
+    }
+    camState = { eye, target, fov: (CAM.fovDeg * Math.PI) / 180 };
+  }
+
+  /** 把玩家与 BOT 的世界坐标投影到场景画面，更新叠加标记 */
+  function updateSceneMarkers() {
+    if (!state || !camState) {
+      els.markerPlayer.hidden = true;
+      els.markerBot.hidden = true;
+      return;
+    }
+    const place = (el, pos) => {
+      const gy = groundYAt(pos.x, pos.z);
+      const screen = projectToScreen([pos.x, gy + 0.9, pos.z]);
+      if (!screen) { el.hidden = true; return; }
+      el.hidden = false;
+      el.style.left = `${screen.x}px`;
+      el.style.top = `${screen.y}px`;
+    };
+    place(els.markerPlayer, state.actors.player.position);
+    place(els.markerBot, state.actors.bot.position);
+  }
+
+  /** 等待原地图场景初始化完成，并加载可活动区域适配器 */
+  async function initScene() {
+    const win = frameWindow();
+    if (!win) { mapError = '无法访问原地图 iframe'; setSceneStatus(`场景异常：${mapError}`); return; }
+    const deadline = Date.now() + 60000;
+    while (Date.now() < deadline) {
+      if (win.__initError) {
+        mapError = String(win.__initError);
+        els.sceneNote.textContent = `原地图初始化异常：${mapError}`;
+        setSceneStatus(`场景异常：${mapError}`);
+        return;
+      }
+      if (win.__app && win.__app.ready) break;
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    if (!win.__app || !win.__app.ready) {
+      mapError = '原地图场景在 60s 内未就绪';
+      setSceneStatus(`场景异常：${mapError}`);
+      return;
+    }
+    mapApp = win.__app;
+    mapReady = true;
+    try {
+      mapApp.setAutoOrbit(false);
+      mapApp.setAutoLoop(true);
+      // 关闭原图自带的调试面板（仅运行时状态，不改动源文件）
+      win.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'h' }));
+    } catch { /* 原图接口差异不阻塞对局 */ }
+
+    try {
+      const html = await (await fetch('雨夜听雨园.html')).text();
+      adapter = createMapAdapterFromHtml(html, { source: '雨夜听雨园.html' });
+    } catch (err) {
+      adapterError = String(err && err.message || err);
+    }
+
+    setSceneStatus(adapter ? '场景就绪：原地图已加载，可活动区域已解析' : `场景就绪（可活动区域解析失败：${adapterError}）`);
+    applySceneCamera();
+    updateSceneMarkers();
+  }
+
+  // -------------------------------------------------------------------------
+  // 渲染
+  // -------------------------------------------------------------------------
+
+  const actorClass = (role) => (role === ROLE.POLICE ? 'police' : 'criminal');
+
+  function renderActor(el, id, titleText) {
+    const actor = state.actors[id];
+    el.className = `actor ${actorClass(actor.role)}`;
+    el.querySelector('.name').textContent = `${titleText}（${ROLE_LABEL[actor.role]}）`;
+    el.querySelector('.tag').textContent = id === 'player' ? '你的阵营' : 'BOT / 敌方';
+    const full = '●'.repeat(actor.hp);
+    const empty = '○'.repeat(Math.max(0, actor.maxHp - actor.hp));
+    el.querySelector('.hp').textContent = `${full}${empty} ${actor.hp}/${actor.maxHp}`;
+  }
+
+  function renderDot(dot, position) {
+    // 把世界坐标线性映射到小地图（x 向右，z 向下），与地图 bounds 对齐
+    const { x0, x1, z0, z1 } = state.arena ?? DEFAULT_ARENA;
+    const left = ((position.x - x0) / (x1 - x0)) * 100;
+    const top = ((position.z - z0) / (z1 - z0)) * 100;
+    dot.style.left = `${Math.min(100, Math.max(0, left))}%`;
+    dot.style.top = `${Math.min(100, Math.max(0, top))}%`;
+  }
+
+  function logText(entry) {
+    switch (entry.type) {
+      case 'move':
+        return `第${entry.turn}回合 BOT 移动到 (${entry.to.x}, ${entry.to.z})，位移 ${entry.distance}`;
+      case 'fire-hit':
+        return `第${entry.turn}回合 BOT 开火命中，玩家 HP ${entry.targetHp}`;
+      case 'fire-miss':
+        return `第${entry.turn}回合 BOT 开火未命中（距离 ${entry.distance}）`;
+      case 'hit':
+        return `第${entry.turn}回合 玩家命中 BOT，BOT HP ${entry.targetHp}`;
+      case 'player-move':
+        return `第${entry.turn}回合 玩家移动到 (${entry.to.x}, ${entry.to.z})`;
+      case 'round-over':
+        return `对局结束（${entry.reason}），胜者：${entry.winner === 'draw' ? '平局' : ROLE_LABEL[entry.winner] ?? entry.winner}`;
+      default:
+        return `第${entry.turn}回合 ${entry.actor} ${entry.type}`;
+    }
+  }
+
+  function renderLog() {
+    els.log.textContent = '';
+    if (!state) return;
+    for (const entry of state.log) {
+      const li = document.createElement('li');
+      li.className = entry.actor === 'player' ? 'yours' : entry.actor === 'bot' ? 'bot' : 'system';
+      li.textContent = logText(entry);
+      els.log.appendChild(li);
+    }
+    els.log.scrollTop = els.log.scrollHeight;
+  }
+
+  function render() {
+    const snap = state ? snapshot(state) : null;
+    for (const btn of els.roleBtns) {
+      btn.setAttribute('aria-pressed', String(snap?.playerRole === btn.dataset.role));
+    }
+
+    if (!state) {
+      els.player.querySelector('.tag').textContent = '未选择阵营';
+      els.round.textContent = '-';
+      els.turn.textContent = '-';
+      els.phase.textContent = '未开始';
+      els.hits.textContent = '0';
+      els.playerPos.textContent = '-';
+      els.yaw.textContent = '-';
+      els.banner.textContent = '';
+      for (const btn of [els.forward, els.back, els.turnLeft, els.turnRight, els.advance, els.hit, els.restart]) {
+        btn.disabled = true;
+      }
+      els.markerPlayer.hidden = true;
+      els.markerBot.hidden = true;
+      renderLog();
+      return;
+    }
+
+    renderActor(els.player, 'player', '玩家');
+    renderActor(els.bot, 'bot', 'BOT');
+    els.round.textContent = String(snap.round);
+    els.turn.textContent = `${snap.turn}（上限 ${state.rules.maxTurns}）`;
+    els.phase.textContent = snap.phase === PHASE.OVER ? '已结束' : '进行中';
+    els.hits.textContent = String(snap.hits);
+    els.banner.textContent = snap.phase === PHASE.OVER
+      ? (snap.winner === 'draw' ? '平局，可重开一局' : `胜者：${ROLE_LABEL[snap.winner] ?? snap.winner}，可重开一局`)
+      : '';
+
+    const pp = snap.players.player.position;
+    els.playerPos.textContent = `(${pp.x}, ${pp.z})`;
+    els.yaw.textContent = `${Math.round((yaw * 180) / Math.PI)}°`;
+
+    els.markerPlayer.className = `marker player${snap.players.player.role === ROLE.CRIMINAL ? ' is-criminal' : ''}`;
+    els.markerBot.className = `marker bot${snap.players.bot.role === ROLE.POLICE ? ' is-police' : ''}`;
+
+    els.dotPlayer.className = `dot ${actorClass(snap.players.player.role)}`;
+    els.dotBot.className = `dot ${actorClass(snap.players.bot.role)}`;
+    renderDot(els.dotPlayer, snap.players.player.position);
+    renderDot(els.dotBot, snap.players.bot.position);
+
+    const playing = snap.phase === PHASE.PLAYING;
+    els.advance.disabled = !playing;
+    els.hit.disabled = !playing;
+    els.forward.disabled = !playing;
+    els.back.disabled = !playing;
+    els.turnLeft.disabled = !playing;
+    els.turnRight.disabled = !playing;
+    els.restart.disabled = false;
+
+    applySceneCamera();
+    updateSceneMarkers();
+    renderLog();
+  }
+
+  // --- 对外动作（页面按钮与浏览器验收共用同一入口） ---
+
+  function selectRole(role) {
+    // 切换阵营即开新局，不与上一局共享状态
+    state = createGame({ playerRole: role });
+    // 初始朝向：面向敌方 BOT
+    const p = state.actors.player.position;
+    const b = state.actors.bot.position;
+    yaw = Math.atan2(b.x - p.x, b.z - p.z);
+    render();
+    return snapshot(state);
+  }
+
+  /** 在场景内移动玩家一步；目标点不可通行时拒绝移动并返回原因 */
+  function move(dx, dz) {
+    if (!state) throw new Error('请先选择阵营');
+    const from = state.actors.player.position;
+    const to = { x: from.x + dx, z: from.z + dz };
+    if (adapter) {
+      const sample = adapter.sample(to.x, to.z);
+      if (!sample.walkable) {
+        setSceneStatus(`该方向不可通行（${sample.reason}），已取消移动`);
+        return { moved: false, reason: sample.reason, snapshot: snapshot(state) };
+      }
+    }
+    state = movePlayer(state, { to });
+    render();
+    return { moved: true, reason: null, snapshot: snapshot(state) };
+  }
+
+  function stepForward() { return move(Math.sin(yaw) * MOVE_STEP, Math.cos(yaw) * MOVE_STEP); }
+  function stepBack() { return move(-Math.sin(yaw) * MOVE_STEP, -Math.cos(yaw) * MOVE_STEP); }
+  function turn(delta) {
+    if (!state) throw new Error('请先选择阵营');
+    yaw += delta;
+    render();
+    return snapshot(state);
+  }
+
+  function advance() {
+    if (!state) throw new Error('请先选择阵营');
+    state = advanceTurn(state);
+    render();
+    return snapshot(state);
+  }
+
+  function hit() {
+    if (!state) throw new Error('请先选择阵营');
+    state = applyHit(state, { attacker: 'player', damage: 1 });
+    render();
+    return snapshot(state);
+  }
+
+  function restart(role) {
+    if (!state && !role) throw new Error('请先选择阵营');
+    state = state ? restartGame(state, role ? { playerRole: role } : {}) : createGame({ playerRole: role });
+    const p = state.actors.player.position;
+    const b = state.actors.bot.position;
+    yaw = Math.atan2(b.x - p.x, b.z - p.z);
+    render();
+    return snapshot(state);
+  }
+
+  for (const btn of els.roleBtns) {
+    btn.addEventListener('click', () => selectRole(btn.dataset.role));
+  }
+  els.forward.addEventListener('click', () => stepForward());
+  els.back.addEventListener('click', () => stepBack());
+  els.turnLeft.addEventListener('click', () => turn(-TURN_STEP));
+  els.turnRight.addEventListener('click', () => turn(TURN_STEP));
+  els.advance.addEventListener('click', () => advance());
+  els.hit.addEventListener('click', () => hit());
+  els.restart.addEventListener('click', () => restart());
+
+  document.addEventListener('keydown', (e) => {
+    if (!state || state.phase !== PHASE.PLAYING) return;
+    const k = e.key.toLowerCase();
+    if (k === 'w') { e.preventDefault(); stepForward(); }
+    else if (k === 's') { e.preventDefault(); stepBack(); }
+    else if (k === 'a') { e.preventDefault(); turn(-TURN_STEP); }
+    else if (k === 'd') { e.preventDefault(); turn(TURN_STEP); }
+  });
+
+  window.addEventListener('resize', () => { updateSceneMarkers(); });
+
+  // 浏览器验收/调试入口：供 Playwright 等驱动同一套逻辑
+  window.__game = {
+    ready: true,
+    api: { ROLE, PHASE, createGame, advanceTurn, applyHit, movePlayer, restartGame, snapshot },
+    getState: () => state,
+    getSnapshot: () => (state ? snapshot(state) : null),
+    selectRole,
+    advance,
+    hit,
+    restart,
+    stepForward,
+    stepBack,
+    turnLeft: () => turn(-TURN_STEP),
+    turnRight: () => turn(TURN_STEP),
+    /** 场景接入状态：原图是否就绪、相机参数、标记投影结果（浏览器验收用） */
+    getScene: () => ({
+      mapReady,
+      mapError,
+      adapterReady: !!adapter,
+      adapterError,
+      yaw,
+      cam: camState ? { eye: [...camState.eye], target: [...camState.target] } : null,
+      playerPosition: state ? { ...state.actors.player.position } : null,
+      botPosition: state ? { ...state.actors.bot.position } : null,
+      playerMarker: els.markerPlayer.hidden ? null : { left: els.markerPlayer.style.left, top: els.markerPlayer.style.top },
+      botMarker: els.markerBot.hidden ? null : { left: els.markerBot.style.left, top: els.markerBot.style.top },
+    }),
+  };
+
+  render();
+  initScene();
+</script>
+</body>
+</html>

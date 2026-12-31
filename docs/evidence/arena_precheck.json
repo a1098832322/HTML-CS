@@ -1,0 +1,297 @@
+{
+ "radius": 0.32,
+ "waypoints": {
+  "W1": {
+   "x": 0,
+   "z": 8.4,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W2": {
+   "x": 0,
+   "z": 4.5,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W3": {
+   "x": -9.2,
+   "z": 4.5,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W4": {
+   "x": -7.5,
+   "z": 1.2,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W5": {
+   "x": -7.5,
+   "z": -1.4,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W6": {
+   "x": -7.5,
+   "z": -6.25,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W7": {
+   "x": -7.5,
+   "z": -9.55,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W8": {
+   "x": -4.25,
+   "z": -9.2,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W9": {
+   "x": -4.25,
+   "z": -7.6,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W10": {
+   "x": -2.7,
+   "z": -7.6,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W11": {
+   "x": 1,
+   "z": -8,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W12": {
+   "x": 1,
+   "z": -16,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W13": {
+   "x": 14,
+   "z": 4.5,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W14": {
+   "x": -11.4,
+   "z": -9.2,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W7B": {
+   "x": -10.2,
+   "z": -9.6,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W7C": {
+   "x": -5.4,
+   "z": -9.55,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W18B": {
+   "x": -9.6,
+   "z": -2.9,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W15": {
+   "x": -15.6,
+   "z": -9.2,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W16": {
+   "x": -16.4,
+   "z": -6.2,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W17": {
+   "x": -15.4,
+   "z": -3.3,
+   "inBounds": true,
+   "blockedBy": []
+  },
+  "W18": {
+   "x": -12.8,
+   "z": -2.9,
+   "inBounds": true,
+   "blockedBy": []
+  }
+ },
+ "edges": {
+  "W1-W2": {
+   "len": 3.9,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W2-W3": {
+   "len": 9.2,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W2-W13": {
+   "len": 14,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W2-W11": {
+   "len": 12.54,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W3-W4": {
+   "len": 3.71,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W4-W5": {
+   "len": 2.6,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W5-W6": {
+   "len": 4.85,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W6-W7": {
+   "len": 3.3,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W7-W7C": {
+   "len": 2.1,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W7C-W8": {
+   "len": 1.2,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W8-W9": {
+   "len": 1.6,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W9-W10": {
+   "len": 1.55,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W10-W11": {
+   "len": 3.72,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W11-W12": {
+   "len": 8,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W7-W7B": {
+   "len": 2.7,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W7B-W14": {
+   "len": 1.26,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W14-W15": {
+   "len": 4.2,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W15-W16": {
+   "len": 3.1,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W16-W17": {
+   "len": 3.07,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W17-W18": {
+   "len": 2.63,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W18-W18B": {
+   "len": 3.2,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  },
+  "W18B-W5": {
+   "len": 2.58,
+   "ok": true,
+   "blockedBy": [],
+   "firstBlock": null
+  }
+ },
+ "spawns": {
+  "SP0": {
+   "x": 0,
+   "z": 12,
+   "blockedBy": []
+  },
+  "B0": {
+   "x": 16.5,
+   "z": 4.5,
+   "blockedBy": []
+  },
+  "B1": {
+   "x": -16,
+   "z": 4.5,
+   "blockedBy": []
+  },
+  "B2": {
+   "x": 4.7,
+   "z": -6,
+   "blockedBy": []
+  },
+  "B3": {
+   "x": -11,
+   "z": -2.4,
+   "blockedBy": []
+  }
+ },
+ "summary": {
+  "failures": 0,
+  "walkableRatioR032": 0.757,
+  "colliders": 74
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --suite results",
+  "checks": [
+    {
+      "id": "A5",
+      "name": "results",
+      "status": "PASS",
+      "detail": {
+        "soloPoints": 50,
+        "soloTimeout": 1800,
+        "teamDraws": 9,
+        "teamWins": [
+          5,
+          0
+        ],
+        "teamRounds": 14
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-result.png"
+  ],
+  "url": "http://127.0.0.1:62209/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6"
+  ]
+}

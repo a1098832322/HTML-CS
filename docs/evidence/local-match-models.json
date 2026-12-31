@@ -1,0 +1,41 @@
+{
+  "entry": "game.html",
+  "seed": 43,
+  "command": "node tools/verify_cdp.mjs --suite models",
+  "checks": [
+    {
+      "id": "A4",
+      "name": "models",
+      "status": "PASS",
+      "detail": {
+        "actions": [
+          "run",
+          "jump",
+          "land",
+          "fire",
+          "hit",
+          "fall"
+        ]
+      }
+    }
+  ],
+  "browserErrors": [],
+  "evidence": [
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-teams.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-run.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-fire.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-jump.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-land.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-pose-hit.png",
+    "/Users/zhenglong/Downloads/html-cs/docs/evidence/local-match-fall.png"
+  ],
+  "url": "http://127.0.0.1:62117/game.html?seed=43",
+  "browser": "Chrome/159.0.8154.113",
+  "unverified": [
+    "A1",
+    "A2",
+    "A3",
+    "A5",
+    "A6"
+  ]
+}
